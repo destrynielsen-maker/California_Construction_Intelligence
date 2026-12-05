@@ -14,3 +14,7 @@ The [City of Los Angeles LADBS issued-permit dataset](https://data.lacity.org/d/
 Read source health for the latest official issue date, last collection attempt, and last successful refresh. The dashboard shows issuer-level coverage. Stable identities use state, issuing jurisdiction, and the official permit number.
 
 Pull requests run read-only source checks. Production runs persist retained data and report collection failures without clearing history.
+
+## San Francisco
+
+The [Department of Building Inspection source](https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9) covers verified new apartment and office buildings in its legacy permit system. The collector uses the explicit issue date, permit types 1 and 2, and the official primary address flag. The current scope covers a rolling 30-day window. Accessory and partial-stage construction and applications from the separate PermitSF dataset fall outside this coverage.
