@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "state": "CA",
-  "generated_at": "2026-12-05T21:30:40+00:00",
+  "generated_at": "2026-12-05T21:32:29+00:00",
   "permits": [
     {
       "key": "CA:SAN DIEGO:PMT-3327635",
@@ -29,7 +29,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -58,7 +58,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -87,7 +87,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -116,7 +116,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -145,7 +145,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -174,7 +174,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -203,7 +203,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -232,7 +232,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -261,7 +261,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -290,7 +290,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -319,7 +319,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -348,7 +348,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -377,7 +377,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     },
     {
@@ -406,7 +406,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-05T21:30:40+00:00",
+      "last_observed_at": "2026-12-05T21:32:29+00:00",
       "revisions": []
     }
   ]
