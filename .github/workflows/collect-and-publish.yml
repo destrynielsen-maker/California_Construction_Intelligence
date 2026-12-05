@@ -31,6 +31,11 @@ jobs:
       - name: Verify official control and reconcile output
         run: python collect.py --acceptance --data "$RUNNER_TEMP/permit-data" --public "$RUNNER_TEMP/permit-public"
 
+      - name: Verify representative archive without deploying
+        run: |
+          tar -C "$RUNNER_TEMP/permit-public" -cf "$RUNNER_TEMP/preview.tar" .
+          python scripts/verify-pages-snapshot.py --manifest "$RUNNER_TEMP/preview.json" archive "$RUNNER_TEMP/preview.tar" "$RUNNER_TEMP/permit-public"
+
   publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -64,43 +69,53 @@ jobs:
           git push origin HEAD:main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
+        id: package
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: public
+      - name: Probe uploaded Pages artifact
+        id: probe
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pages-first
+      - name: Wait for artifact propagation
+        if: steps.probe.outcome == 'failure'
+        run: sleep 12
+      - name: Retry uploaded Pages artifact
+        if: steps.probe.outcome == 'failure'
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pages-retry
+      - name: Verify the exact uploaded archive
+        env:
+          UPLOADED_ID: ${{ steps.package.outputs.artifact_id }}
+          ARCHIVE_DIR: ${{ steps.probe.outcome == 'success' && 'pages-first' || 'pages-retry' }}
+        run: |
+          [[ "$UPLOADED_ID" =~ ^[1-9][0-9]*$ ]]
+          python scripts/verify-pages-snapshot.py --manifest "$RUNNER_TEMP/pages.json" archive "$RUNNER_TEMP/$ARCHIVE_DIR/artifact.tar" public
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Verify exact assets on live Pages and report collection result
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify exact assets on live Pages
         env:
           PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          expected="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
+          python scripts/verify-pages-snapshot.py --manifest "$RUNNER_TEMP/pages.json" live "$PAGES_URL" "$expected" "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Report source collection outcome
         shell: python
         run: |
           import json
           import os
-          import time
           from pathlib import Path
-          from urllib.request import Request, urlopen
 
-          base = os.environ['PAGES_URL'].rstrip('/') + '/'
-          paths = [p for p in Path('public').rglob('*') if p.is_file()]
-          if not paths:
-              raise RuntimeError('No generated site assets')
-          for attempt in range(8):
-              for path in list(paths):
-                  target = base + path.relative_to('public').as_posix()
-                  try:
-                      with urlopen(Request(target, headers={'Cache-Control': 'no-cache'}), timeout=10) as response:
-                          if response.read() == path.read_bytes():
-                              paths.remove(path)
-                  except OSError:
-                      pass
-              if not paths:
-                  break
-              time.sleep(5)
-          if paths:
-              raise RuntimeError('Live assets differ from the deployment snapshot: ' + ', '.join(map(str, paths)))
           payload = json.loads(Path('public/data/sources.json').read_text(encoding='utf-8'))
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
-              output.write(f'Pages snapshot verified at {base}\n\n')
-              output.write('Source health\n\n')
               for source in payload['sources']:
-                  output.write(f'- {source}\n')
+                  status, date = source['status'], source['latest_official_record_date']
+                  output.write(f"- {source['issuer']} {status}. Latest official issue {date}.\n")
