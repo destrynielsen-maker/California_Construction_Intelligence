@@ -112,6 +112,11 @@ def official_date(value, config, civil_timezone):
     date_format = config.get("date_format", "iso")
     if date_format == "epoch_ms":
         return datetime.fromtimestamp(int(value) / 1000, civil_timezone).date()
+    if date_format == "floating_iso":
+        parsed = datetime.fromisoformat(value)
+        if "T" not in value or parsed.tzinfo is not None:
+            raise ValueError("The official issue date must be an unzoned civil timestamp")
+        return parsed.date()
     if date_format == "iso":
         return date.fromisoformat(str(value).strip()[:10])
     return datetime.strptime(str(value).strip(), date_format).date()
@@ -202,10 +207,97 @@ def read_csv(config, start, end):
     return records
 
 
+# LADBS classifies accessory structures as Bldg-New too. Require a principal
+# use and work text that explicitly describes a new or replacement building.
+LA_SCOPE = {
+    "Dwelling - Single Family": re.compile(
+        r"(?:\bnew\b|\(n\)|\bwildfire rebuild\b)[^.;]{0,120}"
+        r"\b(?:sfd|sfr|single[ -]+family|single[ -]+dwelling)\b", re.I,
+    ),
+    "Duplex": re.compile(
+        r"(?:\bnew\b|\(n\))[^.;]{0,100}\b(?:duplex|two[ -]+family dwelling)\b", re.I,
+    ),
+    "Apartment": re.compile(
+        r"(?:\bnew\b|\(n\))[^.;]{0,125}\b(?:apartment|affordable housing)\b", re.I,
+    ),
+    "Office": re.compile(
+        r"(?:\bnew\b|\(n\))[^.;]{0,100}\b(?:office|commercial) building\b", re.I,
+    ),
+    "Catering Establishment": re.compile(
+        r"(?:\bnew\b|\(n\)|\bbuild\b)[^.;]{0,90}\b(?:central|commercial) kitchen\b", re.I,
+    ),
+}
+LA_NON_PRIMARY = re.compile(
+    r"\b(?:foundation(?: and podium)?[ -]+only|shell[ -]+only|"
+    r"supplemental(?: permit)? to|as[ -]+built|final[ -]+only)\b", re.I,
+)
+
+
+def socrata(source, **params):
+    with request(f"{source}?{urlencode(params)}") as response:
+        rows = json.load(response)
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        raise RuntimeError("Socrata did not return its normal list of rows")
+    return rows
+
+
+def read_los_angeles(config, start, end):
+    source = config["source_url"]
+    stop = end + timedelta(days=1)
+    where = (
+        "permit_group = 'Building' AND permit_type = 'Bldg-New'"
+        " AND permit_nbr IS NOT NULL"
+        " AND ((permit_sub_type = '1 or 2 Family Dwelling'"
+        " AND use_desc IN ('Dwelling - Single Family', 'Duplex'))"
+        " OR (permit_sub_type = 'Apartment' AND use_desc = 'Apartment')"
+        " OR (permit_sub_type = 'Commercial' AND use_desc IN ('Office', 'Catering Establishment')))"
+        f" AND issue_date >= '{start}T00:00:00' AND issue_date < '{stop}T00:00:00'"
+    )
+    count_query = {"$select": "count(*) as n", "$where": where}
+    def row_count():
+        counts = socrata(source, **count_query)
+        if len(counts) != 1 or "n" not in counts[0]:
+            raise RuntimeError("Los Angeles did not return a collection count")
+        count = int(counts[0]["n"])
+        if count < 0:
+            raise RuntimeError("Los Angeles returned an invalid collection count")
+        return count
+
+    count = row_count()
+    fields = configured_fields(config)
+    select = ", ".join([":id AS source_row_id", *fields])
+    limit = config["page_size"]
+    seen = set()
+    records = []
+    for offset in range(0, count, limit):
+        page = socrata(source, **{
+            "$select": select, "$where": where,
+            "$order": "permit_nbr ASC, :id ASC", "$offset": offset, "$limit": limit,
+        })
+        if len(page) != min(limit, count - offset):
+            raise RuntimeError(f"Los Angeles page at offset {offset} has unexpected length")
+        for row in page:
+            row_id = row["source_row_id"]
+            if not row_id or row_id in seen or not row["issue_date"] or not row["permit_nbr"].strip():
+                raise RuntimeError("Los Angeles page has a missing date or identifier or a repeated row")
+            seen.add(row_id)
+            work = " ".join((row.get("work_desc") or "").split())
+            work = re.sub(r"^\W*e\s*[- ]?plan[\s:*–-]*", "", work, flags=re.I)
+            scope = LA_SCOPE[row["use_desc"]]
+            if scope.search(work[:180]) and not LA_NON_PRIMARY.search(work):
+                records.append(({field: row.get(field) for field in fields}, source))
+    if row_count() != count:
+        raise RuntimeError("Los Angeles count changed during pagination")
+    return records
+
+
 def detail_url(config, link, number):
+    safe_number = number.replace("'", "''")
+    if config["adapter"] == "los_angeles":
+        params = {"$where": f"{config['id_field']} = '{safe_number}'"}
+        return f"{link}?{urlencode(params)}"
     if config["adapter"] != "arcgis":
         return link
-    safe_number = number.replace("'", "''")
     params = {
         "f": "pjson",
         "where": f"{config['id_field']} = '{safe_number}'",
@@ -271,7 +363,7 @@ def normalize(config, source, row, issued):
 
 
 def pull(config, start, end, civil_timezone):
-    readers = {"arcgis": read_arcgis, "csv": read_csv}
+    readers = {"arcgis": read_arcgis, "csv": read_csv, "los_angeles": read_los_angeles}
     loader = readers[config["adapter"]]
     accepted = {}
     for raw, source in loader(config, start, end):
@@ -287,13 +379,17 @@ def pull(config, start, end, civil_timezone):
 
 
 def check_controls(config, collected, start, end):
-    control = config.get("control")
-    if control:
+    controls = [*config.get("controls", [])]
+    if config.get("control"):
+        controls.append(config["control"])
+    for control in controls:
         issue = date.fromisoformat(control["date"])
         if start <= issue <= end:
             key = f"{config['state']}:{config['issuer'].upper()}:{control['id'].upper()}"
             if collected.get(key, {}).get("issue_date") != control["date"]:
                 raise RuntimeError(f"Official source control {key} did not match its issue date")
+            if control.get("classification") and collected[key]["classification"] != control["classification"]:
+                raise RuntimeError(f"Official source control {key} did not match its work classification")
     excluded = set(config.get("excluded_ids", []))
     if excluded.intersection(permit["permit_id"] for permit in collected.values()):
         raise RuntimeError("A source control that should be excluded passed the filter")
@@ -374,54 +470,87 @@ def write_feeds(folder, config, rows, source):
 
 
 def publish(public, data, config, rows, health):
+    attempted = health[0]["last_attempt_at"]
     snapshot = {
         "schema_version": 1,
         "state": config["state"],
-        "generated_at": health["last_attempt_at"],
+        "generated_at": attempted,
         "permits": rows,
     }
     health_snapshot = {
         "schema_version": 1,
-        "generated_at": health["last_attempt_at"],
-        "sources": [health],
-        "source_health": [health],
+        "generated_at": attempted,
+        "sources": health,
+        "source_health": health,
     }
     dump_json(data / "permits.json", snapshot)
-    dump_json(data / "source-health.json", health)
+    dump_json(data / "source-health.json", health[0] if len(health) == 1 else health_snapshot)
     dump_json(public / "data" / "permits.json", snapshot)
     dump_json(public / "data" / "sources.json", health_snapshot)
     write_csv(public / "data" / "permits.csv", PERMIT_FIELDS, rows)
-    write_csv(public / "data" / "source-health.csv", HEALTH_FIELDS, [health])
-    write_csv_reader(public / "data" / "permits.csv", f"{config['issuer']} issued building permits")
-    write_csv_reader(public / "data" / "source-health.csv", f"{config['issuer']} source health")
-    write_feeds(public / "feeds", config, rows, health["source_url"])
+    write_csv(public / "data" / "source-health.csv", HEALTH_FIELDS, health)
+    area = config["issuer"] if len(health) == 1 else config["state"]
+    write_csv_reader(public / "data" / "permits.csv", f"{area} issued building permits")
+    write_csv_reader(public / "data" / "source-health.csv", f"{area} source health")
+    feed_config = {
+        **config,
+        "scope": " ".join(source["scope"] for source in configured_sources(config)),
+    }
+    write_feeds(public / "feeds", feed_config, rows, health[0]["source_url"])
     dashboard = Path(__file__).with_name("dashboard.html")
     write_text(public / "index.html", dashboard.read_text(encoding="utf-8"))
 
 
+def configured_sources(config):
+    sources = [config, *config.get("additional_sources", [])]
+    names = set()
+    for source in sources:
+        issuer = source["issuer"].strip().casefold()
+        if not issuer or issuer in names or source["state"] != config["state"]:
+            raise ValueError("Source issuers must be unique within the configured state")
+        names.add(issuer)
+    return sources
+
+
+def previous_sources(saved):
+    rows = saved["sources"] if "sources" in saved else [saved] if saved.get("issuer") else []
+    return {row["issuer"]: row for row in rows}
+
+
 def run(config, data, public, as_of=None, acceptance=False, timestamp=None):
     now = timestamp or datetime.now(timezone.utc)
-    civil_timezone = source_timezone(config)
-    end = as_of or now.astimezone(civil_timezone).date()
-    start = end - timedelta(days=config.get("window_days", 90) - 1)
     attempted = now.isoformat(timespec="seconds")
-    saved = load_json(data / "permits.json", {"permits": []})
-    retained = {row["key"]: row for row in saved["permits"]}
-    previous_health = load_json(data / "source-health.json", {})
-    error = None
-    try:
-        collected = pull(config, start, end, civil_timezone)
-        check_controls(config, collected, start, end)
-    except (OSError, KeyError, ValueError, RuntimeError, csv.Error) as failure:
-        if acceptance or not (data / "permits.json").is_file():
-            raise RuntimeError(f"Official collection failed: {failure}") from failure
-        collected = {}
-        error = str(failure)
-    history = merge_history(retained, collected, attempted)
+    history_path = data / "permits.json"
+    saved = load_json(history_path, {"permits": []})
+    history = {row["key"]: row for row in saved["permits"]}
+    previous_health = previous_sources(load_json(data / "source-health.json", {}))
+    source_health = []
+    for source in configured_sources(config):
+        issuer = source["issuer"]
+        civil_timezone = source_timezone(source)
+        end = as_of or now.astimezone(civil_timezone).date()
+        start = end - timedelta(days=source.get("window_days", 90) - 1)
+        retained = {key: row for key, row in history.items() if row["issuer"] == issuer}
+        error = None
+        try:
+            collected = pull(source, start, end, civil_timezone)
+            check_controls(source, collected, start, end)
+        except (OSError, KeyError, ValueError, RuntimeError, csv.Error) as failure:
+            if acceptance or not history_path.is_file():
+                raise RuntimeError(f"Official collection failed for {issuer}: {failure}") from failure
+            collected = {}
+            error = str(failure)
+        issuer_history = merge_history(retained, collected, attempted)
+        history.update(issuer_history)
+        source_health.append(make_health(
+            source, previous_health.get(issuer, {}), issuer_history, collected,
+            start, end, attempted, error,
+        ))
     rows = sorted(history.values(), key=lambda item: (item["issue_date"], item["key"]), reverse=True)
-    health = make_health(config, previous_health, history, collected, start, end, attempted, error)
-    publish(public, data, config, rows, health)
-    return health
+    publish(public, data, config, rows, source_health)
+    if len(source_health) == 1:
+        return source_health[0]
+    return {"state": config["state"], "sources": source_health}
 
 
 def main():

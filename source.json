@@ -55,5 +55,70 @@
     "PMT-3443076",
     "PMT-3320756",
     "PMT-3406528"
+  ],
+  "additional_sources": [
+    {
+      "state": "CA",
+      "issuer": "Los Angeles",
+      "county": "Los Angeles",
+      "city": "Los Angeles",
+      "attribution": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
+      "attribution_url": "https://data.lacity.org/d/pi9x-tg5x",
+      "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json",
+      "adapter": "los_angeles",
+      "id_field": "permit_nbr",
+      "date_field": "issue_date",
+      "date_format": "floating_iso",
+      "date_timezone": "America/Los_Angeles",
+      "window_days": 30,
+      "page_size": 40,
+      "fields": {
+        "address": "primary_address",
+        "description": "work_desc",
+        "permit_type": "permit_type",
+        "source_status": "status_desc",
+        "valuation": "valuation"
+      },
+      "classification_field": "use_desc",
+      "classification_by_value": {
+        "Dwelling - Single Family": "SINGLE_FAMILY",
+        "Duplex": "MULTIFAMILY",
+        "Apartment": "MULTIFAMILY",
+        "Office": "COMMERCIAL",
+        "Catering Establishment": "COMMERCIAL"
+      },
+      "scope": "City of Los Angeles only, rolling 30-day collection from the LADBS issued dataset. Covers verified new or replacement primary single-family dwellings, duplexes, apartments, office buildings and central catering kitchens with explicit work scope. Accessories, alternative commercial uses, supplemental work, and phase-only permits are excluded. The issue date is a Los Angeles civil date. Named contractors, inspections and purchasing details are not supplied by this dataset.",
+      "controls": [
+        {
+          "id": "25010-10000-04905",
+          "date": "2026-11-16",
+          "classification": "SINGLE_FAMILY"
+        },
+        {
+          "id": "25010-10000-00619",
+          "date": "2026-11-17",
+          "classification": "COMMERCIAL"
+        },
+        {
+          "id": "25010-10000-04575",
+          "date": "2026-11-18",
+          "classification": "MULTIFAMILY"
+        },
+        {
+          "id": "24010-10000-04858",
+          "date": "2026-11-27",
+          "classification": "MULTIFAMILY"
+        },
+        {
+          "id": "25010-20000-03636",
+          "date": "2026-11-27",
+          "classification": "COMMERCIAL"
+        }
+      ],
+      "excluded_ids": [
+        "25016-20000-36083",
+        "26010-20000-01073"
+      ]
+    }
   ]
 }

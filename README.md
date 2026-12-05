@@ -2,6 +2,8 @@
 
 The first collector covers San Diego. City of San Diego issued detached single-family buildings (BC code 1010) with explicit new dwelling scope in the regular Building Construction project lane. Includes source-confirmed post-issuance inspection and closure status with an official issue date. Excludes accessory-only, remodel, final-only, as-built, standalone trade, other building-code categories, and master-plan approvals.
 
+The [City of Los Angeles LADBS issued-permit dataset](https://data.lacity.org/d/pi9x-tg5x) is the second source. Its 30-day collection covers explicit new or replacement single-family dwellings, duplexes, apartments, offices and central catering kitchens. Accessory-only and phase-only work are excluded. The official issue timestamp is a local civil date. The export preserves the source's separate current status and links directly to its permit row.
+
 - [Dashboard](https://destrynielsen-maker.github.io/California_Construction_Intelligence/)
 - [Permit JSON](https://destrynielsen-maker.github.io/California_Construction_Intelligence/data/permits.json)
 - [Permit CSV](https://destrynielsen-maker.github.io/California_Construction_Intelligence/data/permits.csv)
