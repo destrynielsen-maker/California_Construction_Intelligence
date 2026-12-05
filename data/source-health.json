@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T22:42:19+00:00",
+  "generated_at": "2026-12-05T23:38:22+00:00",
   "sources": [
     {
       "state": "CA",
@@ -10,8 +10,8 @@
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "status": "successful",
       "freshness": "fresh",
-      "last_attempt_at": "2026-12-05T22:42:19+00:00",
-      "last_successful_refresh": "2026-12-05T22:42:19+00:00",
+      "last_attempt_at": "2026-12-05T23:38:22+00:00",
+      "last_successful_refresh": "2026-12-05T23:38:22+00:00",
       "latest_official_record_date": "2026-12-02",
       "latest_collected_record_date": "2026-12-02",
       "coverage_start": "2026-09-07",
@@ -28,8 +28,8 @@
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json",
       "status": "successful",
       "freshness": "fresh",
-      "last_attempt_at": "2026-12-05T22:42:19+00:00",
-      "last_successful_refresh": "2026-12-05T22:42:19+00:00",
+      "last_attempt_at": "2026-12-05T23:38:22+00:00",
+      "last_successful_refresh": "2026-12-05T23:38:22+00:00",
       "latest_official_record_date": "2026-11-27",
       "latest_collected_record_date": "2026-11-27",
       "coverage_start": "2026-11-06",
@@ -37,6 +37,24 @@
       "collected_count": 82,
       "retained_count": 82,
       "limitation": "City of Los Angeles only, rolling 30-day collection from the LADBS issued dataset. Covers verified new or replacement primary single-family dwellings, duplexes, apartments, office buildings and central catering kitchens with explicit work scope. Accessories, alternative commercial uses, supplemental work, and phase-only permits are excluded. The issue date is a Los Angeles civil date. Named contractors, inspections and purchasing details are not supplied by this dataset."
+    },
+    {
+      "state": "CA",
+      "issuer": "San Francisco",
+      "record_kind": "building_permit",
+      "source_name": "San Francisco Department of Building Inspection, Building Permits",
+      "source_url": "https://data.sf.gov/resource/i98e-djp9.json",
+      "status": "successful",
+      "freshness": "fresh",
+      "last_attempt_at": "2026-12-05T23:38:22+00:00",
+      "last_successful_refresh": "2026-12-05T23:38:22+00:00",
+      "latest_official_record_date": "2026-11-30",
+      "latest_collected_record_date": "2026-11-30",
+      "coverage_start": "2026-11-06",
+      "coverage_end": "2026-12-05",
+      "collected_count": 2,
+      "retained_count": 2,
+      "limitation": "City and County of San Francisco. The rolling 30-day legacy Department of Building Inspection dataset covers official permit types 1 and 2 with Issued status, a primary site address, and explicit new primary apartment or office construction. It excludes accessory and phase-only work and does not cover permit types that have moved to the separate PermitSF dataset."
     }
   ],
   "source_health": [
@@ -48,8 +66,8 @@
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "status": "successful",
       "freshness": "fresh",
-      "last_attempt_at": "2026-12-05T22:42:19+00:00",
-      "last_successful_refresh": "2026-12-05T22:42:19+00:00",
+      "last_attempt_at": "2026-12-05T23:38:22+00:00",
+      "last_successful_refresh": "2026-12-05T23:38:22+00:00",
       "latest_official_record_date": "2026-12-02",
       "latest_collected_record_date": "2026-12-02",
       "coverage_start": "2026-09-07",
@@ -66,8 +84,8 @@
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json",
       "status": "successful",
       "freshness": "fresh",
-      "last_attempt_at": "2026-12-05T22:42:19+00:00",
-      "last_successful_refresh": "2026-12-05T22:42:19+00:00",
+      "last_attempt_at": "2026-12-05T23:38:22+00:00",
+      "last_successful_refresh": "2026-12-05T23:38:22+00:00",
       "latest_official_record_date": "2026-11-27",
       "latest_collected_record_date": "2026-11-27",
       "coverage_start": "2026-11-06",
@@ -75,6 +93,24 @@
       "collected_count": 82,
       "retained_count": 82,
       "limitation": "City of Los Angeles only, rolling 30-day collection from the LADBS issued dataset. Covers verified new or replacement primary single-family dwellings, duplexes, apartments, office buildings and central catering kitchens with explicit work scope. Accessories, alternative commercial uses, supplemental work, and phase-only permits are excluded. The issue date is a Los Angeles civil date. Named contractors, inspections and purchasing details are not supplied by this dataset."
+    },
+    {
+      "state": "CA",
+      "issuer": "San Francisco",
+      "record_kind": "building_permit",
+      "source_name": "San Francisco Department of Building Inspection, Building Permits",
+      "source_url": "https://data.sf.gov/resource/i98e-djp9.json",
+      "status": "successful",
+      "freshness": "fresh",
+      "last_attempt_at": "2026-12-05T23:38:22+00:00",
+      "last_successful_refresh": "2026-12-05T23:38:22+00:00",
+      "latest_official_record_date": "2026-11-30",
+      "latest_collected_record_date": "2026-11-30",
+      "coverage_start": "2026-11-06",
+      "coverage_end": "2026-12-05",
+      "collected_count": 2,
+      "retained_count": 2,
+      "limitation": "City and County of San Francisco. The rolling 30-day legacy Department of Building Inspection dataset covers official permit types 1 and 2 with Issued status, a primary site address, and explicit new primary apartment or office construction. It excludes accessory and phase-only work and does not cover permit types that have moved to the separate PermitSF dataset."
     }
   ]
 }
