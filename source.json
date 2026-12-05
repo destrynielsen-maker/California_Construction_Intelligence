@@ -119,6 +119,57 @@
         "25016-20000-36083",
         "26010-20000-01073"
       ]
+    },
+    {
+      "state": "CA",
+      "issuer": "San Francisco",
+      "county": "San Francisco",
+      "city": "San Francisco",
+      "attribution": "San Francisco Department of Building Inspection, Building Permits",
+      "attribution_url": "https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9",
+      "source_url": "https://data.sf.gov/resource/i98e-djp9.json",
+      "adapter": "san_francisco",
+      "id_field": "permit_number",
+      "date_field": "issued_date",
+      "date_format": "floating_iso",
+      "date_timezone": "America/Los_Angeles",
+      "window_days": 30,
+      "page_size": 40,
+      "address_parts": [
+        "street_number",
+        "street_number_suffix",
+        "street_name",
+        "street_suffix"
+      ],
+      "fields": {
+        "description": "description",
+        "permit_type": "permit_type_definition",
+        "source_status": "status",
+        "valuation": "estimated_cost",
+        "units": "proposed_units"
+      },
+      "classification_field": "proposed_use",
+      "classification_by_value": {
+        "apartments": "MULTIFAMILY",
+        "office": "COMMERCIAL"
+      },
+      "scope": "City and County of San Francisco. The rolling 30-day legacy Department of Building Inspection dataset covers official permit types 1 and 2 with Issued status, a primary site address, and explicit new primary apartment or office construction. It excludes accessory and phase-only work and does not cover permit types that have moved to the separate PermitSF dataset.",
+      "controls": [
+        {
+          "id": "202010287628",
+          "date": "2026-11-06",
+          "classification": "MULTIFAMILY"
+        },
+        {
+          "id": "202511240261",
+          "date": "2026-11-30",
+          "classification": "COMMERCIAL"
+        }
+      ],
+      "excluded_ids": [
+        "202509044606",
+        "202511260520"
+      ]
     }
   ]
 }

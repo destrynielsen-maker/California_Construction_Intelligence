@@ -253,47 +253,94 @@ def read_los_angeles(config, start, end):
         " OR (permit_sub_type = 'Commercial' AND use_desc IN ('Office', 'Catering Establishment')))"
         f" AND issue_date >= '{start}T00:00:00' AND issue_date < '{stop}T00:00:00'"
     )
-    count_query = {"$select": "count(*) as n", "$where": where}
+    fields = configured_fields(config)
+    records = []
+    for row in counted_socrata_rows(config, where, fields):
+        work = " ".join((row.get("work_desc") or "").split())
+        work = re.sub(r"^\W*e\s*[- ]?plan[\s:*–-]*", "", work, flags=re.I)
+        scope = LA_SCOPE[row["use_desc"]]
+        if scope.search(work[:180]) and not LA_NON_PRIMARY.search(work):
+            records.append(({field: row.get(field) for field in fields}, source))
+    return records
+
+
+def counted_socrata_rows(config, where, fields):
+    source, issuer = config["source_url"], config["issuer"]
+    id_field, date_field = config["id_field"], config["date_field"]
+
     def row_count():
-        counts = socrata(source, **count_query)
+        counts = socrata(source, **{"$select": "count(*) as n", "$where": where})
         if len(counts) != 1 or "n" not in counts[0]:
-            raise RuntimeError("Los Angeles did not return a collection count")
+            raise RuntimeError(f"{issuer} did not return a collection count")
         count = int(counts[0]["n"])
         if count < 0:
-            raise RuntimeError("Los Angeles returned an invalid collection count")
+            raise RuntimeError(f"{issuer} returned an invalid collection count")
         return count
 
     count = row_count()
-    fields = configured_fields(config)
     select = ", ".join([":id AS source_row_id", *fields])
     limit = config["page_size"]
     seen = set()
-    records = []
     for offset in range(0, count, limit):
         page = socrata(source, **{
             "$select": select, "$where": where,
-            "$order": "permit_nbr ASC, :id ASC", "$offset": offset, "$limit": limit,
+            "$order": f"{id_field} ASC, :id ASC", "$offset": offset, "$limit": limit,
         })
         if len(page) != min(limit, count - offset):
-            raise RuntimeError(f"Los Angeles page at offset {offset} has unexpected length")
+            raise RuntimeError(f"{issuer} page at offset {offset} has unexpected length")
         for row in page:
             row_id = row["source_row_id"]
-            if not row_id or row_id in seen or not row["issue_date"] or not row["permit_nbr"].strip():
-                raise RuntimeError("Los Angeles page has a missing date or identifier or a repeated row")
+            if not row_id or row_id in seen or not row[date_field] or not row[id_field].strip():
+                raise RuntimeError(f"{issuer} page has a missing date or identifier or a repeated row")
             seen.add(row_id)
-            work = " ".join((row.get("work_desc") or "").split())
-            work = re.sub(r"^\W*e\s*[- ]?plan[\s:*–-]*", "", work, flags=re.I)
-            scope = LA_SCOPE[row["use_desc"]]
-            if scope.search(work[:180]) and not LA_NON_PRIMARY.search(work):
-                records.append(({field: row.get(field) for field in fields}, source))
+            yield row
     if row_count() != count:
-        raise RuntimeError("Los Angeles count changed during pagination")
+        raise RuntimeError(f"{issuer} count changed during pagination")
+
+
+SF_SCOPE = {
+    "apartments": re.compile(r"\b(?:apartments?|residential units)\b", re.I),
+    "office": re.compile(r"\b(?:building|facility|offices?|stor(?:y|ies))\b", re.I),
+}
+SF_NEW_PRIMARY = re.compile(r"^(?:to\s+)?(?:erect|construct(?:ion of)?|build)\b", re.I)
+SF_NON_PRIMARY = re.compile(
+    r"\b(?:adu|accessory dwelling|foundation[ -]+only|shell[ -]+only|"
+    r"retaining wall|supplemental|alteration|addition to)\b", re.I,
+)
+
+
+def read_san_francisco(config, start, end):
+    stop = end + timedelta(days=1)
+    where = (
+        "permit_type IN ('1','2') AND primary_address_flag = 'Y' AND status = 'issued'"
+        " AND permit_number IS NOT NULL"
+        f" AND issued_date >= '{start}T00:00:00' AND issued_date < '{stop}T00:00:00'"
+    )
+    fields = configured_fields(config)
+    evidence_fields = sorted(set(fields) | {"permit_type", "primary_address_flag"})
+    seen = set()
+    records = []
+    for row in counted_socrata_rows(config, where, evidence_fields):
+        number = row["permit_number"]
+        if (not re.fullmatch(r"[0-9]{12}", number) or number in seen
+                or row.get("primary_address_flag") != "Y" or row.get("permit_type") not in {"1", "2"}
+                or row.get("status") != "issued"):
+            raise RuntimeError("San Francisco primary address, permit ID or issued scope did not reconcile")
+        issued = official_date(row["issued_date"], config, source_timezone(config))
+        if not start <= issued <= end:
+            raise RuntimeError("San Francisco issue falls outside the requested civil date window")
+        seen.add(number)
+        scope = SF_SCOPE.get(row.get("proposed_use"))
+        work = " ".join((row.get("description") or "").split())
+        if (scope and SF_NEW_PRIMARY.search(work) and scope.search(work)
+                and not SF_NON_PRIMARY.search(work)):
+            records.append(({field: row.get(field) for field in fields}, config["source_url"]))
     return records
 
 
 def detail_url(config, link, number):
     safe_number = number.replace("'", "''")
-    if config["adapter"] == "los_angeles":
+    if config["adapter"] in {"los_angeles", "san_francisco"}:
         params = {"$where": f"{config['id_field']} = '{safe_number}'"}
         return f"{link}?{urlencode(params)}"
     if config["adapter"] != "arcgis":
@@ -363,7 +410,10 @@ def normalize(config, source, row, issued):
 
 
 def pull(config, start, end, civil_timezone):
-    readers = {"arcgis": read_arcgis, "csv": read_csv, "los_angeles": read_los_angeles}
+    readers = {
+        "arcgis": read_arcgis, "csv": read_csv, "los_angeles": read_los_angeles,
+        "san_francisco": read_san_francisco,
+    }
     loader = readers[config["adapter"]]
     accepted = {}
     for raw, source in loader(config, start, end):
