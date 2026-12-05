@@ -1,0 +1,59 @@
+{
+  "state": "CA",
+  "issuer": "San Diego",
+  "county": "San Diego",
+  "attribution": "City of San Diego Development Services, Approvals for development projects",
+  "attribution_url": "https://data.sandiego.gov/datasets/development-permits/",
+  "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_{year}_datasd.csv",
+  "adapter": "csv",
+  "id_field": "APPROVAL_ID",
+  "date_field": "APPROVAL_ISSUE_DATE",
+  "date_format": "iso",
+  "fields": {
+    "address": "GIS_ADDRESS",
+    "project_name": "PROJECT_TITLE",
+    "description": "APPROVAL_SCOPE",
+    "permit_type": "APPROVAL_TYPE",
+    "source_status": "APPROVAL_STATUS",
+    "valuation": "APPROVAL_VALUATION"
+  },
+  "scope": "City of San Diego issued detached single-family buildings (BC code 1010) with explicit new dwelling scope in the regular Building Construction project lane. Includes source-confirmed post-issuance inspection and closure status with an official issue date. Excludes accessory-only, remodel, final-only, as-built, standalone trade, other building-code categories, and master-plan approvals.",
+  "include_patterns": {
+    "APPROVAL_SCOPE": "(?i)(?<!\\w)(?:new[\\s,]+|\\(n\\)[\\s,]+)(?:(?:custom|detached|single[ -]story|(?:[1-4]|one|two|three|four)\\s*[ -]\\s*stor(?:y|ey)|\\([1-4]\\)\\s*-?\\s*stor(?:y|ey))[\\s,]+){0,3}(?:sdu|sfr|sfd|single[ -](?:family|dwelling))\\b",
+    "APPROVAL_ID": "^PMT-\\d+$",
+    "GIS_ADDRESS": "\\S"
+  },
+  "exclude_patterns": {
+    "APPROVAL_SCOPE": "(?i)\\b(?:final[ -]+only|as[ -]+built)\\b"
+  },
+  "control": {
+    "id": "PMT-3327635",
+    "date": "2026-12-02"
+  },
+  "city": "San Diego",
+  "classification_fallback": "SINGLE_FAMILY",
+  "filter_values": {
+    "PROJECT_TYPE": [
+      "Building Construction"
+    ],
+    "APPROVAL_TYPE": [
+      "Building Permit",
+      "Combination Building Permit"
+    ],
+    "APPROVAL_STATUS": [
+      "Issued",
+      "Inspection Followup",
+      "Closed",
+      "Final Closed"
+    ],
+    "JOB_BC_CODE": [
+      "1010"
+    ]
+  },
+  "date_timezone": "America/Los_Angeles",
+  "excluded_ids": [
+    "PMT-3443076",
+    "PMT-3320756",
+    "PMT-3406528"
+  ]
+}
