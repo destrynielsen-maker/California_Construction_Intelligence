@@ -15,6 +15,8 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
+from irvine_public import read_irvine
+
 
 USER_AGENT = "Construction Intelligence public building permit collector"
 FORMULA_PREFIXES = ("=", "+", "-", "@", "＝", "＋", "－", "＠")
@@ -412,7 +414,7 @@ def normalize(config, source, row, issued):
 def pull(config, start, end, civil_timezone):
     readers = {
         "arcgis": read_arcgis, "csv": read_csv, "los_angeles": read_los_angeles,
-        "san_francisco": read_san_francisco,
+        "san_francisco": read_san_francisco, "irvine": read_irvine,
     }
     loader = readers[config["adapter"]]
     accepted = {}
