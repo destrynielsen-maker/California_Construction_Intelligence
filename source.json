@@ -210,6 +210,65 @@
     },
     {
       "state": "CA",
+      "issuer": "Los Angeles County",
+      "county": "Los Angeles",
+      "attribution": "Los Angeles County Public Works, EPIC-LA Permit Finder",
+      "attribution_url": "https://www.arcgis.com/home/item.html?id=1943108d8c9f4352919dc7098dbe21db",
+      "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0",
+      "adapter": "arcgis",
+      "oid_field": "OBJECTID",
+      "id_field": "CASENUMBER",
+      "date_field": "ISSUANCE_DATE",
+      "date_format": "epoch_ms",
+      "date_timezone": "America/Los_Angeles",
+      "window_days": 30,
+      "where": "MODULENAME = 'PermitManagement' AND CASENAME = 'Unincorporated Building Residential' AND CASENUMBER LIKE 'UNC-BLDR%' AND STATUS = 'Issued' AND WORKCLASS_NAME IN ('New','Tract Home') AND NEW_DWELLING_UNITS = 1 AND (ACCESSORY_DWELLING_UNIT IS NULL OR ACCESSORY_DWELLING_UNIT = 0) AND (JUNIOR_ADU IS NULL OR JUNIOR_ADU = '0') AND MAIN_ADDRESS IS NOT NULL AND (UPPER(DESCRIPTION) LIKE 'NEW SFD/%' OR UPPER(DESCRIPTION) LIKE 'NEW %SFR%' OR UPPER(DESCRIPTION) LIKE '(N) SFR/%' OR (STRUCT_TYPE_DISP = 'SFR - Single Family Residence' AND UPPER(DESCRIPTION) LIKE '%REBUILD%')) AND UPPER(DESCRIPTION) NOT LIKE '%ADU%' AND UPPER(DESCRIPTION) NOT LIKE '%ACCESSORY DWELL%' AND UPPER(DESCRIPTION) NOT LIKE '%DUPLEX%' AND UPPER(DESCRIPTION) NOT LIKE '%FOUNDATION ONLY%' AND UPPER(DESCRIPTION) NOT LIKE '%SB-9%' AND UPPER(DESCRIPTION) NOT LIKE '%SB9%'",
+      "fields": {
+        "address": "MAIN_ADDRESS",
+        "project_name": "PROJECTNAME",
+        "description": "DESCRIPTION",
+        "permit_type": "WORKCLASS_NAME",
+        "source_status": "STATUS",
+        "valuation": "PERMIT_VALUATION",
+        "units": "NEW_DWELLING_UNITS"
+      },
+      "scope": "Unincorporated Los Angeles County permits for a single new primary home, including clearly identified primary fire rebuilds and tract homes with one dwelling unit. County status Issued and the explicit ISSUANCE_DATE are required. Accessory dwellings, SB 9 units, additions, foundation-only work, disaster-recovery permit classes, incorporated cities and other work types are outside this scope. County permit map rows can repeat the same case at multiple locations. Identical mapped records count once by official permit number.",
+      "classification_fallback": "SINGLE_FAMILY",
+      "controls": [
+        {
+          "id": "UNC-BLDR251007012722",
+          "date": "2026-11-17",
+          "classification": "SINGLE_FAMILY"
+        },
+        {
+          "id": "UNC-BLDR251119014785",
+          "date": "2026-11-20",
+          "classification": "SINGLE_FAMILY"
+        },
+        {
+          "id": "UNC-BLDR251119014754",
+          "date": "2026-11-30",
+          "classification": "SINGLE_FAMILY"
+        },
+        {
+          "id": "UNC-BLDR250630007772",
+          "date": "2026-12-01",
+          "classification": "SINGLE_FAMILY"
+        },
+        {
+          "id": "UNC-BLDR261201011914",
+          "date": "2026-12-01",
+          "classification": "SINGLE_FAMILY"
+        }
+      ],
+      "excluded_ids": [
+        "UNC-BLDR261201011915",
+        "UNC-BLDR260713006859",
+        "UNC-BLDR260514004904"
+      ]
+    },
+    {
+      "state": "CA",
       "issuer": "San Francisco",
       "county": "San Francisco",
       "city": "San Francisco",
