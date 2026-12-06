@@ -340,9 +340,64 @@ def read_san_francisco(config, start, end):
     return records
 
 
+SAN_DIEGO_COUNTY_SCOPE = {
+    "record_group": "LUEG-PDS",
+    "record_type": "Building",
+    "record_subtype": "PC-Permit",
+    "record_category": "New Primary Residential SFD-MH",
+    "primary_scope_code": "1010 - RES - New Primary Residential Structure",
+}
+SAN_DIEGO_COUNTY_WORK = re.compile(r"^[ \t]*Description of Work\s*:\s*([^\r\n]+)", re.I | re.M)
+SAN_DIEGO_COUNTY_DWELLING = re.compile(
+    r"\b(?:SFD|SFR|single[ -]family (?:home|dwelling|residence))\b", re.I,
+)
+SAN_DIEGO_COUNTY_ACCESSORY = re.compile(
+    r"\b(?:J?ADU|accessory dwelling|existing|tiny home|garage|grading|retaining wall)\b", re.I,
+)
+SAN_DIEGO_COUNTY_NON_PRIMARY = re.compile(
+    r"\b(?:as[ -]built|FICO|tiny home on wheels|phase[ -]+only|"
+    r"(?:foundation|shell|demolition|framing|repairs?|remodel(?:ing)?)[ -]+only|"
+    r"(?:only|limited to)\s+(?:the\s+)?(?:foundation|shell|demolition|framing|repairs?|remodel(?:ing)?))\b",
+    re.I,
+)
+
+
+def read_san_diego_county(config, start, end):
+    stop = end + timedelta(days=1)
+    where = " AND ".join(f"{field} = '{value}'" for field, value in SAN_DIEGO_COUNTY_SCOPE.items())
+    where += (
+        " AND record_id IS NOT NULL"
+        f" AND issued_date >= '{start}T00:00:00' AND issued_date < '{stop}T00:00:00'"
+    )
+    fields = configured_fields(config)
+    evidence_fields = sorted(set(fields) | SAN_DIEGO_COUNTY_SCOPE.keys())
+    civil_timezone = source_timezone(config)
+    seen = set()
+    records = []
+    for row in counted_socrata_rows(config, where, evidence_fields):
+        number = row["record_id"]
+        if (not re.fullmatch(r"PDS[0-9]{4}-RESPRI-[0-9]{6}", number) or number in seen
+                or any(row.get(field) != value for field, value in SAN_DIEGO_COUNTY_SCOPE.items())):
+            raise RuntimeError("San Diego County permit ID or primary residential scope did not reconcile")
+        issued = official_date(row["issued_date"], config, civil_timezone)
+        if not start <= issued <= end:
+            raise RuntimeError("San Diego County issue date falls outside the requested civil window")
+        seen.add(number)
+        work = SAN_DIEGO_COUNTY_WORK.search(row.get("use") or "")
+        if not work:
+            continue
+        description = " ".join(work[1].split())
+        dwelling = SAN_DIEGO_COUNTY_DWELLING.search(description)
+        if (dwelling and not SAN_DIEGO_COUNTY_ACCESSORY.search(description[:dwelling.start()])
+                and not SAN_DIEGO_COUNTY_NON_PRIMARY.search(description)):
+            row["use"] = description
+            records.append(({field: row.get(field) for field in fields}, config["source_url"]))
+    return records
+
+
 def detail_url(config, link, number):
     safe_number = number.replace("'", "''")
-    if config["adapter"] in {"los_angeles", "san_francisco"}:
+    if config["adapter"] in {"los_angeles", "san_francisco", "san_diego_county"}:
         params = {"$where": f"{config['id_field']} = '{safe_number}'"}
         return f"{link}?{urlencode(params)}"
     if config["adapter"] != "arcgis":
@@ -415,6 +470,7 @@ def pull(config, start, end, civil_timezone):
     readers = {
         "arcgis": read_arcgis, "csv": read_csv, "los_angeles": read_los_angeles,
         "san_francisco": read_san_francisco, "irvine": read_irvine,
+        "san_diego_county": read_san_diego_county,
     }
     loader = readers[config["adapter"]]
     accepted = {}

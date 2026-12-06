@@ -166,6 +166,50 @@
     },
     {
       "state": "CA",
+      "issuer": "San Diego County",
+      "county": "San Diego",
+      "attribution": "County of San Diego Planning & Development Services, Building Permits",
+      "attribution_url": "https://data.sandiegocounty.gov/Housing-and-Infrastructure/Building-Permits/red2-qccu",
+      "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json",
+      "adapter": "san_diego_county",
+      "id_field": "record_id",
+      "date_field": "issued_date",
+      "date_format": "floating_iso",
+      "date_timezone": "America/Los_Angeles",
+      "window_days": 30,
+      "page_size": 20,
+      "fields": {
+        "address": "street_address",
+        "city": "city",
+        "description": "use",
+        "permit_type": "record_category",
+        "source_status": "record_status",
+        "contractor": "contractor_name",
+        "valuation": "valuation"
+      },
+      "classification_fallback": "SINGLE_FAMILY",
+      "scope": "Unincorporated San Diego County Planning & Development Services permits with an explicit official issue date and verified new primary single-family dwelling scope. The rolling 30-day feed uses source-reported jobsite localities and excludes standalone ADUs, grading, remodels and mobile installations. The published data do not provide a verified dwelling unit count.",
+      "controls": [
+        {
+          "id": "PDS2025-RESPRI-000222",
+          "date": "2026-11-20",
+          "classification": "SINGLE_FAMILY"
+        },
+        {
+          "id": "PDS2025-RESPRI-000337",
+          "date": "2026-12-03",
+          "classification": "SINGLE_FAMILY"
+        }
+      ],
+      "excluded_ids": [
+        "PDS2026-RESPRI-000009",
+        "PDS2025-RESACC-001051",
+        "PDS2025-RESGRD-000097",
+        "PDS2026-RESALT-005983"
+      ]
+    },
+    {
+      "state": "CA",
       "issuer": "San Francisco",
       "county": "San Francisco",
       "city": "San Francisco",
