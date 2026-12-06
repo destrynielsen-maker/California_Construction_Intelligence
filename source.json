@@ -122,6 +122,50 @@
     },
     {
       "state": "CA",
+      "issuer": "Irvine",
+      "county": "Orange",
+      "city": "Irvine",
+      "attribution": "City of Irvine Community Development, Permits and Inspections",
+      "attribution_url": "https://cityofirvine.gov/building-permits-and-inspections",
+      "source_url": "https://permits.cityofirvine.org/irvinepermits/Default.asp?Build=PM.pmPermit.SearchForm&utask=normalview",
+      "adapter": "irvine",
+      "id_field": "permit_number",
+      "date_field": "issue_date",
+      "date_format": "iso",
+      "date_timezone": "America/Los_Angeles",
+      "window_days": 30,
+      "classification_field": "category",
+      "classification_by_value": {
+        "SINGLE_FAMILY": "SINGLE_FAMILY",
+        "MULTIFAMILY": "MULTIFAMILY"
+      },
+      "fields": {
+        "address": "address",
+        "description": "description",
+        "permit_type": "permit_type",
+        "source_status": "status",
+        "units": "units"
+      },
+      "scope": "City of Irvine, active issued New Residential Construction Permit records describing a primary production detached condo or 2- to 9-plex. Issue date comes from the official permit detail. The 30-day query excludes accessory, model, partial-stage, and other work. Use the permit number in the public search to open the city record.",
+      "controls": [
+        {
+          "id": "00979252-RBP",
+          "date": "2026-11-19",
+          "classification": "SINGLE_FAMILY"
+        },
+        {
+          "id": "00996470-RBP",
+          "date": "2026-11-30",
+          "classification": "MULTIFAMILY"
+        }
+      ],
+      "excluded_ids": [
+        "00995306-RBP",
+        "00996308-RBP"
+      ]
+    },
+    {
+      "state": "CA",
       "issuer": "San Francisco",
       "county": "San Francisco",
       "city": "San Francisco",

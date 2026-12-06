@@ -18,3 +18,7 @@ Pull requests run read-only source checks. Production runs persist retained data
 ## San Francisco
 
 The [Department of Building Inspection source](https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9) covers verified new apartment and office buildings in its legacy permit system. The collector uses the explicit issue date, permit types 1 and 2, and the official primary address flag. The current scope covers a rolling 30-day window. Accessory and partial-stage construction and applications from the separate PermitSF dataset fall outside this coverage.
+
+## Irvine
+
+The [City of Irvine permit search](https://permits.cityofirvine.org/irvinepermits/Default.asp?Build=PM.pmPermit.SearchForm&utask=normalview) covers currently issued New Residential Construction Permit records with an explicit production detached condo or 2- to 9-plex description. The collector reads the permit detail's Issued field, separate from its application and approval dates. To open a record, search its official permit number in the city portal.
