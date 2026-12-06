@@ -269,6 +269,65 @@
     },
     {
       "state": "CA",
+      "issuer": "Anaheim",
+      "city": "Anaheim",
+      "county": "Orange",
+      "attribution": "City of Anaheim Building Division, Building Permit Report",
+      "attribution_url": "https://gis.anaheim.net/planning/issuedpermits/",
+      "source_url": "https://gis.anaheim.net/server/rest/services/GIS/Accela_BuildingPermits/FeatureServer/0",
+      "adapter": "anaheim",
+      "id_field": "CASENUMBER",
+      "oid_field": "OBJECTID",
+      "date_field": "PERMITISSUED",
+      "date_format": "iso",
+      "date_timezone": "America/Los_Angeles",
+      "window_days": 45,
+      "page_size": 3,
+      "where": "CASENUMBER LIKE 'BLD%' AND CASESTATUS = 'Issued' AND ADDRESS IS NOT NULL AND DESCRIPTION IS NOT NULL AND ((TYPEOFWORK = 'New Residential Construction' AND CENSUSCODE = '105 Five or More Family Buildings' AND UPPER(DESCRIPTION) NOT LIKE '%ADU%' AND UPPER(DESCRIPTION) NOT LIKE '%ACCESSORY DWELL%' AND UPPER(DESCRIPTION) NOT LIKE '%FOUNDATION ONLY%') OR (TYPEOFWORK = 'New Commercial Construction' AND CENSUSCODE = '328 Other Nonresidential Buildings' AND COMRES = 'Commercial'))",
+      "classification_field": "CENSUSCODE",
+      "classification_by_value": {
+        "105 Five or More Family Buildings": "MULTIFAMILY",
+        "328 Other Nonresidential Buildings": "COMMERCIAL"
+      },
+      "fields": {
+        "address": "ADDRESS",
+        "description": "DESCRIPTION",
+        "permit_type": "TYPEOFWORK",
+        "source_status": "CASESTATUS",
+        "valuation": "JOBVALUATION",
+        "contractor": "CONTRACTORSNAME"
+      },
+      "scope": "City of Anaheim only. This 45-day collection covers explicitly counted new attached townhome and condo buildings of five or more units and new bakery/restaurant buildings. The City reports a dedicated permit-issued date and Issued status. Contractor names are source-reported. Standalone accessories, in-review or held records, foundation-only work, bridges, and other building types are outside this scope.",
+      "controls": [
+        {
+          "id": "BLD2026-04025",
+          "date": "2026-10-26",
+          "classification": "MULTIFAMILY"
+        },
+        {
+          "id": "BLD2026-04034",
+          "date": "2026-10-26",
+          "classification": "MULTIFAMILY"
+        },
+        {
+          "id": "BLD2026-01671",
+          "date": "2026-11-12",
+          "classification": "MULTIFAMILY"
+        },
+        {
+          "id": "BLD2025-04193",
+          "date": "2026-12-02",
+          "classification": "COMMERCIAL"
+        }
+      ],
+      "excluded_ids": [
+        "BLD2025-06222",
+        "BLD2026-02714",
+        "BLD2026-03173"
+      ]
+    },
+    {
+      "state": "CA",
       "issuer": "San Francisco",
       "county": "San Francisco",
       "city": "San Francisco",
