@@ -4,7 +4,7 @@ import argparse
 import csv
 from datetime import date, datetime, time, timedelta, timezone
 from email.utils import format_datetime
-from html import escape
+from html import escape, unescape
 import io
 import json
 from pathlib import Path
@@ -27,6 +27,16 @@ FEEDS = {
     "commercial": "COMMERCIAL",
     "top-opportunities": None,
 }
+ANAHEIM_ATTACHED_UNITS = re.compile(
+    r"\bto\s+construct\s+\(([5-9]|[1-9]\d{1,2})\)\s+"
+    r"(?:\d+[- ]story\s+)?attached\s+(?:townhomes|condos)\b",
+    re.IGNORECASE,
+)
+ANAHEIM_BAKERY_RESTAURANT = re.compile(
+    r"\bnew commercial construction:\s*[\d,]+\s+sq\.?\s*ft\.?\s+"
+    r"(?:[\w-]+\s+){0,3}bakery\s*/\s*restaurant\b",
+    re.IGNORECASE,
+)
 OPTIONAL_FIELDS = (
     "address", "project_name", "description", "permit_type", "source_status",
     "contractor", "valuation", "units", "city", "county",
@@ -179,6 +189,17 @@ def read_arcgis(config, start, end):
     if arcgis(source, where=where, returnCountOnly="true")["count"] != count:
         raise RuntimeError("ArcGIS count changed during pagination")
     return [(record, source) for record in records]
+
+
+def read_anaheim(config, start, end):
+    for row, source in read_arcgis(config, start, end):
+        description = row["DESCRIPTION"] or ""
+        work_type = row["TYPEOFWORK"]
+        if work_type == "New Residential Construction":
+            if ANAHEIM_ATTACHED_UNITS.search(description):
+                yield row, source
+        elif ANAHEIM_BAKERY_RESTAURANT.search(description):
+            yield row, source
 
 
 def read_csv(config, start, end):
@@ -400,7 +421,7 @@ def detail_url(config, link, number):
     if config["adapter"] in {"los_angeles", "san_francisco", "san_diego_county"}:
         params = {"$where": f"{config['id_field']} = '{safe_number}'"}
         return f"{link}?{urlencode(params)}"
-    if config["adapter"] != "arcgis":
+    if config["adapter"] not in {"arcgis", "anaheim"}:
         return link
     params = {
         "f": "pjson",
@@ -438,6 +459,11 @@ def normalize(config, source, row, issued):
     if not facts["address"] and config.get("address_parts"):
         parts = [usable(row[column]) for column in config["address_parts"]]
         facts["address"] = " ".join(str(part) for part in parts if part) or None
+    if config["adapter"] == "anaheim":
+        if match := ANAHEIM_ATTACHED_UNITS.search(facts["description"] or ""):
+            facts["units"] = match[1]
+        if facts["contractor"]:
+            facts["contractor"] = unescape(facts["contractor"])
     for field in ("valuation", "units"):
         facts[field] = optional_number(facts[field], field)
     facts["city"] = facts["city"] or config.get("city")
@@ -470,7 +496,7 @@ def pull(config, start, end, civil_timezone):
     readers = {
         "arcgis": read_arcgis, "csv": read_csv, "los_angeles": read_los_angeles,
         "san_francisco": read_san_francisco, "irvine": read_irvine,
-        "san_diego_county": read_san_diego_county,
+        "san_diego_county": read_san_diego_county, "anaheim": read_anaheim,
     }
     loader = readers[config["adapter"]]
     accepted = {}
