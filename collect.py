@@ -416,9 +416,47 @@ def read_san_diego_county(config, start, end):
     return records
 
 
+CORONA_NEW_DWELLING = re.compile(
+    r"\bnew single[- ]family (?:dwelling|residence|home)\b", re.I,
+)
+CORONA_NON_PRIMARY = re.compile(
+    r"\b(?:adu|accessory dwelling|model (?:plan|home)|sales office|"
+    r"(?:foundation|grading|shell|framing)[ -]+only|remodel|addition to)\b", re.I,
+)
+
+
+def read_corona(config, start, end):
+    stop = end + timedelta(days=1)
+    where = (
+        "permittype = 'SINGLE FAMILY NEW DETACHED' AND permitsubtype = 'NEW'"
+        " AND site_city = 'CORONA' AND status IN ('ISSUED','FINALED')"
+        " AND permit_no IS NOT NULL"
+        f" AND issued >= '{start}T00:00:00' AND issued < '{stop}T00:00:00'"
+    )
+    fields = sorted(set(configured_fields(config)) | {"permitsubtype", "site_city"})
+    civil_timezone = source_timezone(config)
+    records = []
+    seen = set()
+    for row in counted_socrata_rows(config, where, fields):
+        number = row["permit_no"]
+        issued = official_date(row["issued"], config, civil_timezone)
+        if (not re.fullmatch(r"B[0-9]{2}-[0-9]{5}", number) or number in seen
+                or row.get("permittype") != "SINGLE FAMILY NEW DETACHED"
+                or row.get("permitsubtype") != "NEW" or row.get("site_city") != "CORONA"
+                or row.get("status") not in {"ISSUED", "FINALED"}
+                or not start <= issued <= end):
+            raise RuntimeError("Corona permit identity or official issue window did not reconcile")
+        seen.add(number)
+        description = " ".join((row.get("description") or "").split())
+        if (CORONA_NEW_DWELLING.search(description)
+                and not CORONA_NON_PRIMARY.search(description) and usable(row.get("site_addr"))):
+            records.append(({field: row.get(field) for field in fields}, config["source_url"]))
+    return records
+
+
 def detail_url(config, link, number):
     safe_number = number.replace("'", "''")
-    if config["adapter"] in {"los_angeles", "san_francisco", "san_diego_county"}:
+    if config["adapter"] in {"los_angeles", "san_francisco", "san_diego_county", "corona"}:
         params = {"$where": f"{config['id_field']} = '{safe_number}'"}
         return f"{link}?{urlencode(params)}"
     if config["adapter"] not in {"arcgis", "anaheim"}:
@@ -497,6 +535,7 @@ def pull(config, start, end, civil_timezone):
         "arcgis": read_arcgis, "csv": read_csv, "los_angeles": read_los_angeles,
         "san_francisco": read_san_francisco, "irvine": read_irvine,
         "san_diego_county": read_san_diego_county, "anaheim": read_anaheim,
+        "corona": read_corona,
     }
     loader = readers[config["adapter"]]
     accepted = {}
