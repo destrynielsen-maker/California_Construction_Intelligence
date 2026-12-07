@@ -328,6 +328,49 @@
     },
     {
       "state": "CA",
+      "issuer": "Corona",
+      "county": "Riverside",
+      "city": "Corona",
+      "attribution": "City of Corona, CorStat Building Permits",
+      "attribution_url": "https://corstat.coronaca.gov/dataset/CorStat-Building-Permits/2agx-camz",
+      "source_url": "https://corstat.coronaca.gov/resource/2agx-camz.json",
+      "adapter": "corona",
+      "id_field": "permit_no",
+      "date_field": "issued",
+      "date_format": "floating_iso",
+      "date_timezone": "America/Los_Angeles",
+      "window_days": 90,
+      "freshness_days": 30,
+      "page_size": 25,
+      "fields": {
+        "address": "site_addr",
+        "description": "description",
+        "permit_type": "permittype",
+        "source_status": "status",
+        "valuation": "jobvalue"
+      },
+      "classification_fallback": "SINGLE_FAMILY",
+      "scope": "City of Corona’s 90-day official issue-date window, limited to verified new primary detached single-family homes. Source status is retained separately from the local issuance date. Commercial, mixed/ambiguous scope, accessory dwellings, remodels and phase-only work are outside this coverage.",
+      "controls": [
+        {
+          "id": "B25-02664",
+          "date": "2026-09-10",
+          "classification": "SINGLE_FAMILY"
+        },
+        {
+          "id": "B26-03110",
+          "date": "2026-10-29",
+          "classification": "SINGLE_FAMILY"
+        }
+      ],
+      "excluded_ids": [
+        "B26-00693",
+        "B26-02961",
+        "B26-02982"
+      ]
+    },
+    {
+      "state": "CA",
       "issuer": "San Francisco",
       "county": "San Francisco",
       "city": "San Francisco",
