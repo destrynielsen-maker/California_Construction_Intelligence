@@ -516,6 +516,60 @@
         "2026-144624-CI",
         "2026-148276-CI"
       ]
+    },
+    {
+      "state": "CA",
+      "issuer": "Newport Beach",
+      "city": "Newport Beach",
+      "county": "Orange",
+      "attribution": "City of Newport Beach, Active Building Permits",
+      "attribution_url": "https://nbgis.newportbeachca.gov/gispub/Dashboards/BuildingPermitsDash.htm",
+      "source_url": "https://nbgis.newportbeachca.gov/arcgis/rest/services/DashBuildingPermits/FeatureServer/0",
+      "adapter": "newport_beach",
+      "controls_may_leave_source": true,
+      "id_field": "NUMBER_KEY",
+      "oid_field": "OBJECTID",
+      "date_field": "DATE_B",
+      "date_format": "iso",
+      "date_timezone": "America/Los_Angeles",
+      "window_days": 45,
+      "freshness_days": 14,
+      "page_size": 8,
+      "where": "SUB_TYPE_TEXT = 'NEW' AND NUMBER_KEY LIKE 'XR%'",
+      "fields": {
+        "address": "ADDS",
+        "description": "DESCRIP",
+        "permit_type": "Building category",
+        "valuation": "VAL_TOTAL"
+      },
+      "classification_field": "Building category",
+      "classification_by_value": {
+        "Duplex": "MULTIFAMILY",
+        "Detached single-family home": "SINGLE_FAMILY"
+      },
+      "scope": "City of Newport Beach active issued permit map, limited to new primary detached single-family homes and duplexes. Each result links to the official City permit detail. The public map tracks active cases, with earlier records retained after they leave the map. Other permit types and undisclosed contractor or unit count fields remain outside the verified scope.",
+      "controls": [
+        {
+          "id": "XR2026-1429",
+          "date": "2026-12-07",
+          "classification": "MULTIFAMILY"
+        },
+        {
+          "id": "XR2026-1526",
+          "date": "2026-12-02",
+          "classification": "SINGLE_FAMILY"
+        },
+        {
+          "id": "XR2026-1571",
+          "date": "2026-11-29",
+          "classification": "SINGLE_FAMILY"
+        }
+      ],
+      "excluded_ids": [
+        "XR2026-1850",
+        "U2026-0760",
+        "S2026-0198"
+      ]
     }
   ]
 }
