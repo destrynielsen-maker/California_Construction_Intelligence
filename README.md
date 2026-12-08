@@ -37,4 +37,4 @@ The [County Planning & Development Services building permits dataset](https://da
 
 ### San José
 
-The city’s daily [Last 30 Days Building Permits](https://data.sanjoseca.gov/dataset/last-30-days-building-permits) export covers official issue dates. The collector reconciles the CSV against the city’s published row count and verifies each accepted record in SJPermits. The feed covers detached single-family homes and new primary commercial or institutional buildings. Use the individually linked permit detail for the official date and work description.
+The city’s daily [Last 30 Days Building Permits](https://data.sanjoseca.gov/dataset/last-30-days-building-permits) export covers official issue dates. The collector reconciles the CSV against the city’s published row count and uses the official work, use and unit fields to identify new detached single-family homes. Each result links to individual SJPermits evidence for the official date, work description and current status.

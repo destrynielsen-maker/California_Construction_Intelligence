@@ -487,20 +487,17 @@
       "freshness_days": 14,
       "fields": {
         "address": "gx_location",
-        "project_name": "FOLDERNAME",
-        "description": "Verified description",
+        "description": "FOLDERNAME",
         "permit_type": "SUBTYPEDESCRIPTION",
-        "source_status": "Verified status",
         "contractor": "CONTRACTOR",
         "valuation": "PERMITVALUATION",
         "units": "DWELLINGUNITS"
       },
       "classification_field": "FOLDERDESC",
       "classification_by_value": {
-        "1 & 2 Family Detached Dwellings": "SINGLE_FAMILY",
-        "Commercial/Industrial": "COMMERCIAL"
+        "1 & 2 Family Detached Dwellings": "SINGLE_FAMILY"
       },
-      "scope": "City of San José daily issued-building CSV, limited to new detached single-family residences and verified primary commercial or institutional buildings. The permit detail must agree on official issue date and jobsite and identify the main lot. Accessory dwellings, additions, trade work, other building categories and permits for additional site addresses are excluded.",
+      "scope": "City of San José daily issued-building CSV, limited to new detached single-family homes with one unit and a City jobsite. Official individual permit links support manual review. Accessory dwellings, additions, trade work, and other building categories are outside the collected scope.",
       "controls": [
         {
           "id": "2026-138379-RS",
@@ -508,15 +505,16 @@
           "classification": "SINGLE_FAMILY"
         },
         {
-          "id": "2026-148276-CI",
-          "date": "2026-11-19",
-          "classification": "COMMERCIAL"
+          "id": "2025-144991-RS",
+          "date": "2026-11-16",
+          "classification": "SINGLE_FAMILY"
         }
       ],
       "excluded_ids": [
         "2026-148279-CI",
         "2026-121746-RS",
-        "2026-144624-CI"
+        "2026-144624-CI",
+        "2026-148276-CI"
       ]
     }
   ]

@@ -1,16 +1,15 @@
-"""Collect primary new buildings from San José's official issue-date export."""
+"""Collect issued detached homes from San José's public issue-date export."""
 
 import csv
 from datetime import datetime
-from http.client import IncompleteRead
 import io
 import json
 import re
+import subprocess
 from urllib.parse import urlencode
 
 
 CATALOG = "https://data.sanjoseca.gov/api/3/action/datastore_search"
-DETAIL_API = "https://permits.sanjoseca.gov/api/public-portal/permit/folder/"
 DETAIL_PAGE = "https://permits.sanjoseca.gov/public-portal/permit"
 HEADERS = (
     "Status", "gx_location", "ASSESSORS_PARCEL_NUMBER", "APPLICANT", "OWNERNAME",
@@ -20,16 +19,28 @@ HEADERS = (
 )
 PERMIT_NUMBER = re.compile(r"20\d{2}-\d{6}-[A-Z]{2}")
 FOLDER_ID = re.compile(r"[1-9]\d+")
-SITE_ADDRESS = re.compile(r"^(?P<house>[1-9]\d*)\s+.+,\s*SAN JOSE CA [0-9]{5}(?:-[0-9]{4})?$", re.I)
+SITE_ADDRESS = re.compile(r"^[1-9]\d*\s+.+,\s*SAN JOSE CA [0-9]{5}(?:-[0-9]{4})?$", re.I)
 DETACHED = "1 & 2 Family Detached Dwellings"
-COMMERCIAL = "Commercial/Industrial"
-PRIMARY_BUILD = re.compile(
-    r"\b(?:build|construct)\s+(?:a\s+)?(?:new|\(n\))\s+"
-    r"(?:[\w,.&/-]+\s+){0,10}(?:commercial building|building|warehouse|center|clinic|"
-    r"school|church|chapel|hotel|office|restaurant|plant|facility|shell)\b",
+EXCLUDED = re.compile(
+    r"\b(?:as[- ]built|after[- ]the[- ]fact|foundation[- ]only|garage conversion|accessory dwelling|j?adu)\b",
     re.I,
 )
-EXCLUDED = re.compile(r"\b(?:as[- ]built|after[- ]the[- ]fact|foundation[- ]only)\b", re.I)
+
+
+def download_public(url):
+    # Use the runner's standard HTTP client for the City open-data API and CSV redirect.
+    try:
+        response = subprocess.run([
+            "curl", "--fail", "--silent", "--show-error", "--location",
+            "--proto", "=https", "--proto-redir", "=https", "--max-time", "25",
+            "--max-filesize", "8000000", url,
+        ], check=True, capture_output=True, timeout=30)
+    except subprocess.CalledProcessError as exc:
+        detail = exc.stderr.decode(errors="replace").strip()
+        raise RuntimeError(f"San José official open-data download failed: {detail}") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError("San José official open-data download timed out") from exc
+    return response.stdout
 
 
 def issue_date(value):
@@ -57,69 +68,25 @@ def read_rows(payload, total):
     return rows
 
 
-def read_verified_detail(row, issued, request):
-    number, folder_id = row["FOLDERNUMBER"], row["FOLDERRSN"]
-    with request(DETAIL_API + folder_id) as response:
-        payload = json.load(response)
-    data = payload["data"]
-    detail = data["records"]
-    folder = detail["folder"]
-    address = detail["property"]["address"]
-    building_family = detail["validFolder"]["description"]
-    subtype, work = detail["validSub"]["description"], detail["validWork"]["description"]
-    site = SITE_ADDRESS.fullmatch(row["gx_location"].strip())
-    if (
-        payload["status"] != "success"
-        or data["total"] != 1
-        or str(folder["rsn"]) != folder_id
-        or detail["permitNumber"].replace(" ", "-") != number
-        or datetime.strptime(folder["issueDate"], "%m/%d/%Y").date() != issued
-        or building_family != row["FOLDERDESC"]
-        or detail["validFolder"]["groupDescription"] != "Building"
-        or subtype != row["SUBTYPEDESCRIPTION"]
-        or work != row["WORKDESCRIPTION"]
-        or not site
-        or address["city"].casefold() != "san jose"
-        or address["state"] != "CA"
-        or str(address["houseNumber"]) != site["house"]
-    ):
-        raise RuntimeError(f"San José official detail disagreed with the issue export for {number}")
-
-    description = " ".join((folder["description"] or "").split())
-    status = detail["validStatus"]["description"]
-    if (
-        str(detail["property"]["code"]) != "10"
-        or not description
-        or EXCLUDED.search(description)
-        or status.casefold() in {"void", "withdrawn", "cancelled", "canceled", "revoked"}
-        or (building_family == COMMERCIAL and not PRIMARY_BUILD.search(description))
-    ):
-        return None
-
-    evidence_url = DETAIL_PAGE + "?" + urlencode({"folderRSN": folder_id})
-    return {**row, "Verified description": description, "Verified status": status}, evidence_url
-
-
-def read_san_jose(config, start, end, request):
+def read_san_jose(config, start, end):
     params = urlencode({"resource_id": config["resource_id"], "limit": 0})
-    with request(f"{CATALOG}?{params}") as response:
-        catalog = json.load(response)
+    catalog = json.loads(download_public(f"{CATALOG}?{params}"))
     count = catalog["result"]
     if not catalog["success"] or type(count["total"]) is not int or count.get("total_was_estimated"):
         raise RuntimeError("San José source catalog did not provide an exact record count")
-    try:
-        with request(config["source_url"]) as response:
-            payload = response.read()
-    except IncompleteRead as exc:
-        raise RuntimeError("San José official issue export download was incomplete") from exc
 
+    payload = download_public(config["source_url"])
     for issued, row in read_rows(payload, count["total"]):
-        if not start <= issued <= end or row["WORKDESCRIPTION"] != "New Construction":
+        if (
+            not start <= issued <= end
+            or row["WORKDESCRIPTION"] != "New Construction"
+            or row["FOLDERDESC"] != DETACHED
+            or row["SUBTYPEDESCRIPTION"] != "Single-Family"
+            or row["DWELLINGUNITS"] != "1"
+            or not row["FOLDERNUMBER"].endswith("-RS")
+            or EXCLUDED.search(row["FOLDERNAME"])
+            or not SITE_ADDRESS.fullmatch(row["gx_location"].strip())
+        ):
             continue
-        family, subtype = row["FOLDERDESC"], row["SUBTYPEDESCRIPTION"]
-        detached = family == DETACHED and subtype == "Single-Family" and row["DWELLINGUNITS"] == "1"
-        if not detached and family != COMMERCIAL:
-            continue
-        verified = read_verified_detail(row, issued, request)
-        if verified:
-            yield verified
+        evidence_url = DETAIL_PAGE + "?" + urlencode({"folderRSN": row["FOLDERRSN"]})
+        yield row, evidence_url

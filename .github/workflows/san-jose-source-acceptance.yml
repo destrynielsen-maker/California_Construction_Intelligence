@@ -43,7 +43,7 @@ jobs:
           sources = collect.configured_sources(json.loads(Path("source.json").read_text()))
           source = next(row for row in sources if row["adapter"] == "san_jose")
           expected = {
-              "2026-148276-CI": "2026-11-19", "2026-138379-RS": "2026-11-16",
+              "2026-138379-RS": "2026-11-16",
               "2026-138360-RS": "2026-11-16", "2026-138369-RS": "2026-11-16",
               "2026-138365-RS": "2026-11-16", "2026-138381-RS": "2026-11-16",
               "2025-144991-RS": "2026-11-16",
@@ -55,7 +55,7 @@ jobs:
           assert first == second
           assert expected.items() <= {p["permit_number"]: p["issue_date"] for p in first.values()}.items()
           assert all(p["source_url"].startswith("https://permits.sanjoseca.gov/public-portal/permit?folderRSN=")
-                     and p["source_status"] for p in first.values())
+                     and p["classification"] == "SINGLE_FAMILY" and p["units"] == 1 for p in first.values())
 
           def feed_items(directory):
               return {f.name: {item.findtext("guid"): item.findtext("pubDate")
@@ -77,7 +77,7 @@ jobs:
               assert old_by_key.items() <= saved_after.items()
               assert len(saved_after) == len(old_by_key) + len(first)
               assert health["status"] == "successful" and health["retained_count"] == len(first)
-              assert health["latest_official_record_date"] >= "2026-11-19"
+              assert health["latest_official_record_date"] >= "2026-11-16"
               with (new_public/"data/permits.csv").open(newline="", encoding="utf-8") as csv_file:
                   assert {p["key"]: p["issue_date"] for p in csv.DictReader(csv_file)} == {
                       key: p["issue_date"] for key, p in saved_after.items()

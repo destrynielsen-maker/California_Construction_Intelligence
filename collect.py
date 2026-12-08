@@ -546,7 +546,7 @@ def pull(config, start, end, civil_timezone):
     if adapter == "garden_grove":
         records = read_garden_grove(config, start, end, request)
     elif adapter == "san_jose":
-        records = read_san_jose(config, start, end, request)
+        records = read_san_jose(config, start, end)
     else:
         records = readers[adapter](config, start, end)
     accepted = {}
