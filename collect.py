@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
@@ -160,7 +160,7 @@ def arcgis(source, **params):
     return result
 
 
-def read_arcgis(config, start, end):
+def read_arcgis(config, start, end, *, out_fields=None):
     source = config["source_url"]
     date_field, id_field, oid_field = (
         config["date_field"], config["id_field"], config["oid_field"]
@@ -178,7 +178,7 @@ def read_arcgis(config, start, end):
     for offset in range(0, count, limit):
         result = arcgis(
             source, where=where, returnGeometry="false",
-            outFields=",".join(configured_fields(config)),
+            outFields=",".join(out_fields or configured_fields(config)),
             orderByFields=f"{oid_field} ASC", resultOffset=offset, resultRecordCount=limit,
         )
         page = [feature["attributes"] for feature in result["features"]]
@@ -202,6 +202,42 @@ def read_anaheim(config, start, end):
                 yield row, source
         elif ANAHEIM_BAKERY_RESTAURANT.search(description):
             yield row, source
+
+
+def read_newport_beach(config, start, end):
+    fields = ("OBJECTID", "NUMBER_KEY", "ADDS", "DESCRIP", "DATE_B", "VAL_TOTAL", "ENERGOV_LINK", "SUB_TYPE_TEXT")
+    for row, _ in read_arcgis(config, start, end, out_fields=fields):
+        description = " ".join((row["DESCRIP"] or "").split())
+        family = re.match(r"^NEW (?:SFR\b|SINGLE[- ]FAMILY\b)", description, re.I)
+        duplex = re.match(r"^(?:NEW )?DUPLEX\b", description, re.I)
+        if not (family or duplex) or re.search(r"\b(?:as[- ]built|foundation[- ]only)\b", description, re.I):
+            continue
+
+        number = (row["NUMBER_KEY"] or "").strip()
+        address = (row["ADDS"] or "").strip()
+        stamp = row["DATE_B"]
+        issued = datetime.fromtimestamp(stamp / 1000, timezone.utc) if type(stamp) is int else None
+        evidence = (row["ENERGOV_LINK"] or "").strip()
+        link = urlsplit(evidence)
+        if (
+            not re.fullmatch(r"XR20\d{2}-\d{4}", number)
+            or (row["SUB_TYPE_TEXT"] or "").strip() != "NEW"
+            or not address
+            or issued is None
+            or issued.time() != time()
+            or link.scheme != "https"
+            or link.netloc != "css.newportbeachca.gov"
+            or link.path != "/EnerGov_Prod/SelfService"
+            or not re.fullmatch(r"/permit/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", link.fragment)
+        ):
+            raise RuntimeError(f"Newport Beach official identity, issue date or case link did not reconcile for {number}")
+
+        yield {
+            **row, "ADDS": f"{address}, Newport Beach, CA", "DESCRIP": description,
+            "DATE_B": issued.date().isoformat(),
+            "Building category": "Duplex" if duplex else "Detached single-family home",
+        }, evidence
+
 
 
 def read_csv(config, start, end):
@@ -540,7 +576,7 @@ def pull(config, start, end, civil_timezone):
         "arcgis": read_arcgis, "csv": read_csv, "los_angeles": read_los_angeles,
         "san_francisco": read_san_francisco, "irvine": read_irvine,
         "san_diego_county": read_san_diego_county, "anaheim": read_anaheim,
-        "corona": read_corona,
+        "corona": read_corona, "newport_beach": read_newport_beach,
     }
     adapter = config["adapter"]
     if adapter == "garden_grove":

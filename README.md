@@ -38,3 +38,8 @@ The [County Planning & Development Services building permits dataset](https://da
 ### San José
 
 The city’s daily [Last 30 Days Building Permits](https://data.sanjoseca.gov/dataset/last-30-days-building-permits) export covers official issue dates. The collector reconciles the CSV against the city’s published row count and uses the official work, use and unit fields to identify new detached single-family homes. Each result links to individual SJPermits evidence for the official date, work description and current status.
+
+
+### Newport Beach
+
+The [City of Newport Beach Active Building Permits map](https://nbgis.newportbeachca.gov/gispub/Dashboards/BuildingPermitsDash.htm) provides official active building permit numbers, dates and descriptions. The collector uses the map’s exact residential new-work records and links to each City permit detail. Coverage includes new detached homes and duplexes. Previously verified records remain in history after they leave the active map.
