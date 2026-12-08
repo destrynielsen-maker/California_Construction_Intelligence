@@ -19,6 +19,10 @@ Pull requests run read-only source checks. Production runs persist retained data
 
 Garden Grove's [annual Building and Safety reports](https://ggcity.org/buildingpermit/start/browse) supply official dates for new detached homes, duplex permits and individually permitted townhomes. The collector uses the explicit issue date and documented jobsite and work scope. Case links open the city's public permit lookup. Multiple permits may belong to the same development.
 
+## Sacramento
+
+Sacramento's [City-issued permit report](https://data.cityofsacramento.org/datasets/issued-building-permits-current-year/explore) covers verified new single-family production permits in a rolling 45-day query. The City publishes its Applied and Issued events separately. The collector uses the Issued row's event date and preserves the separately reported current status. The report updates monthly. Sacramento County has separate permitting authority.
+
 ## Corona
 
 The [CorStat building-permit source](https://corstat.coronaca.gov/dataset/CorStat-Building-Permits/2agx-camz) covers verified City-issued new primary detached single-family homes in a 90-day issue-date window. The collector reconciles the official issued timestamp, new-home classifications and narrative. Zero new qualifying issues can be a successful refresh. Source health marks qualifying coverage stale after 30 days and reports the last issue date separately from refresh time.

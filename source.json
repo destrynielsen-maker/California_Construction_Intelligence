@@ -570,6 +570,41 @@
         "U2026-0760",
         "S2026-0198"
       ]
+    },
+    {
+      "state": "CA",
+      "issuer": "Sacramento",
+      "city": "Sacramento",
+      "county": "Sacramento",
+      "attribution": "City of Sacramento Building Division, Issued Building Permits Current Year",
+      "attribution_url": "https://data.cityofsacramento.org/datasets/issued-building-permits-current-year/explore",
+      "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0",
+      "adapter": "sacramento_issued",
+      "id_field": "Application",
+      "oid_field": "OBJECTID",
+      "date_field": "Status_Date",
+      "date_format": "%m/%d/%Y",
+      "date_timezone": "America/Los_Angeles",
+      "window_days": 45,
+      "freshness_days": 35,
+      "page_size": 25,
+      "where": "Type = 'Residential' AND Category = 'Single Family' AND Sub_Type = 'Production Permit' AND House_Count = 1 AND Rpt_Status = 'Issued' AND Application IS NOT NULL AND UPPER(Work_Desc) LIKE 'NEW,%'",
+      "fields": {
+        "address": "Address",
+        "description": "Work_Desc",
+        "permit_type": "Sub_Type",
+        "project_name": "Project_Name",
+        "source_status": "Current_Status",
+        "contractor": "Contractor",
+        "valuation": "Valuation",
+        "units": "House_Count"
+      },
+      "classification_fallback": "SINGLE_FAMILY",
+      "scope": "City of Sacramento monthly issued-event report for new single-family production homes with one dwelling and a verified jobsite. The report date belongs to the Issued event and the separate current status can change after issue. The 45-day query may outpace the city's monthly publication. Other issuers and permit classes are outside the verified scope.",
+      "controls": [
+        {"id": "RES-2623277", "date": "2026-11-17", "classification": "SINGLE_FAMILY"},
+        {"id": "RES-2624798", "date": "2026-11-24", "classification": "SINGLE_FAMILY"}
+      ]
     }
   ]
 }

@@ -161,10 +161,7 @@ def arcgis(source, **params):
 
 
 def read_arcgis(config, start, end, *, out_fields=None):
-    source = config["source_url"]
-    date_field, id_field, oid_field = (
-        config["date_field"], config["id_field"], config["oid_field"]
-    )
+    date_field, id_field = config["date_field"], config["id_field"]
     stop = end + timedelta(days=1)
     scope = config.get("where", "1=1")
     where = (
@@ -172,6 +169,12 @@ def read_arcgis(config, start, end, *, out_fields=None):
         f" AND {date_field} >= TIMESTAMP '{start} 00:00:00'"
         f" AND {date_field} < TIMESTAMP '{stop} 00:00:00'"
     )
+    return read_arcgis_rows(config, where, out_fields=out_fields)
+
+
+def read_arcgis_rows(config, where, *, out_fields=None):
+    source = config["source_url"]
+    oid_field = config["oid_field"]
     limit = config.get("page_size", 500)
     count = arcgis(source, where=where, returnCountOnly="true")["count"]
     records = []
@@ -191,6 +194,36 @@ def read_arcgis(config, start, end, *, out_fields=None):
     if arcgis(source, where=where, returnCountOnly="true")["count"] != count:
         raise RuntimeError("ArcGIS count changed during pagination")
     return [(record, source) for record in records]
+
+
+def read_sacramento_issued(config, start, end):
+    # The City stores its report event date as text, separate from the current status.
+    month = start.replace(day=1)
+    month_filters = set()
+    while month <= end:
+        for prefix in {str(month.month), f"{month.month:02}"}:
+            month_filters.add(f"Status_Date LIKE '{prefix}/%/{month.year}'")
+        month = (month.replace(day=28) + timedelta(days=4)).replace(day=1)
+    where = f"({config['where']}) AND ({' OR '.join(sorted(month_filters))})"
+    required = {"Type", "Category", "Sub_Type", "Rpt_Status"}
+    fields = sorted(set(configured_fields(config)) | required)
+    records = []
+    for row, source in read_arcgis_rows(config, where, out_fields=fields):
+        if (row["Type"], row["Category"], row["Sub_Type"], row["Rpt_Status"], row["House_Count"]) != (
+            "Residential", "Single Family", "Production Permit", "Issued", 1
+        ):
+            raise RuntimeError("Sacramento returned a row outside the issued production-home scope")
+        work = " ".join((row["Work_Desc"] or "").split())
+        if (re.fullmatch(r"RES-\d{7}", row["Application"] or "")
+                and usable(row["Address"])
+                and re.match(r"new,\s*plan number\b", work, re.I)
+                and re.search(r"\bsingle family\b", work, re.I)
+                and not re.search(
+                    r"\b(?:townhomes?|duplex|accessory dwelling|foundation[- ]only|ADU|model homes?)\b",
+                    work, re.I,
+                )):
+            records.append((row, source))
+    return records
 
 
 def read_anaheim(config, start, end):
@@ -500,12 +533,15 @@ def detail_url(config, link, number):
     if config["adapter"] in {"los_angeles", "san_francisco", "san_diego_county", "corona"}:
         params = {"$where": f"{config['id_field']} = '{safe_number}'"}
         return f"{link}?{urlencode(params)}"
-    if config["adapter"] not in {"arcgis", "anaheim"}:
+    if config["adapter"] not in {"arcgis", "anaheim", "sacramento_issued"}:
         return link
+    fields = configured_fields(config)
+    if config["adapter"] == "sacramento_issued":
+        fields.append("Rpt_Status")
     params = {
         "f": "pjson",
         "where": f"{config['id_field']} = '{safe_number}'",
-        "outFields": ",".join(configured_fields(config)),
+        "outFields": ",".join(fields),
         "returnGeometry": "false",
     }
     return f"{link.rstrip('/')}/query?{urlencode(params)}"
@@ -577,6 +613,7 @@ def pull(config, start, end, civil_timezone):
         "san_francisco": read_san_francisco, "irvine": read_irvine,
         "san_diego_county": read_san_diego_county, "anaheim": read_anaheim,
         "corona": read_corona, "newport_beach": read_newport_beach,
+        "sacramento_issued": read_sacramento_issued,
     }
     adapter = config["adapter"]
     if adapter == "garden_grove":
