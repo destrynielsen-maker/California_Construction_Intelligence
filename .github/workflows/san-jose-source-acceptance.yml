@@ -30,7 +30,7 @@ jobs:
         shell: python
         run: |
           import csv
-          from datetime import date, datetime, timezone
+          from datetime import date, datetime, timedelta, timezone
           import json
           from pathlib import Path
           import shutil
@@ -48,9 +48,14 @@ jobs:
               "2026-138365-RS": "2026-11-16", "2026-138381-RS": "2026-11-16",
               "2025-144991-RS": "2026-11-16",
           }
-          start, end = date(2026, 11, 8), date(2026, 12, 7)
-          first = collect.pull(source, start, end, collect.source_timezone(source))
-          second = collect.pull(source, start, end, collect.source_timezone(source))
+          moment = datetime.now(timezone.utc)
+          civil_timezone = collect.source_timezone(source)
+          end = moment.astimezone(civil_timezone).date()
+          start = end - timedelta(days=source["window_days"] - 1)
+          expected = {number: issued for number, issued in expected.items()
+                      if start <= date.fromisoformat(issued) <= end}
+          first = collect.pull(source, start, end, civil_timezone)
+          second = collect.pull(source, start, end, civil_timezone)
           collect.check_controls(source, first, start, end)
           assert first == second
           assert expected.items() <= {p["permit_number"]: p["issue_date"] for p in first.values()}.items()
@@ -61,7 +66,6 @@ jobs:
               return {f.name: {item.findtext("guid"): item.findtext("pubDate")
                                for item in parse(f).findall("./channel/item")} for f in directory.glob("*.xml")}
 
-          moment = datetime(2026, 12, 8, 4, 0, tzinfo=timezone.utc)
           with TemporaryDirectory() as temp:
               root = Path(temp)
               data, baseline_public, new_public = root / "data", root / "before", root / "after"
@@ -74,10 +78,14 @@ jobs:
               with patch.object(collect, "pull", return_value=first):
                   health = collect.run(source, data, new_public, as_of=end, timestamp=moment)
               saved_after = {p["key"]: p for p in json.loads(saved.read_text())["permits"]}
-              assert old_by_key.items() <= saved_after.items()
-              assert len(saved_after) == len(old_by_key) + len(first)
-              assert health["status"] == "successful" and health["retained_count"] == len(first)
-              assert health["latest_official_record_date"] >= "2026-11-16"
+              assert saved_after.keys() == old_by_key.keys() | first.keys()
+              assert all(saved_after[key] == old_by_key[key] for key in old_by_key.keys() - first.keys())
+              for key in old_by_key.keys() & first.keys():
+                  assert saved_after[key]["first_observed_at"] == old_by_key[key]["first_observed_at"]
+                  assert saved_after[key]["issue_date"] == first[key]["issue_date"]
+              issuer_history = {key: row for key, row in saved_after.items() if row["issuer"] == source["issuer"]}
+              assert health["status"] == "successful" and health["retained_count"] == len(issuer_history)
+              assert health["latest_official_record_date"] == collect.latest(issuer_history)
               with (new_public/"data/permits.csv").open(newline="", encoding="utf-8") as csv_file:
                   assert {p["key"]: p["issue_date"] for p in csv.DictReader(csv_file)} == {
                       key: p["issue_date"] for key, p in saved_after.items()
@@ -89,7 +97,7 @@ jobs:
                   assert all(old[key] == new[key] for key in old.keys() & new.keys())
                   assert new.keys() - old.keys() <= first.keys()
               with patch.object(collect, "pull", side_effect=RuntimeError("source fault in isolated test")):
-                  failed = collect.run(source, data, new_public, as_of=end, timestamp=moment.replace(hour=5))
+                  failed = collect.run(source, data, new_public, as_of=end, timestamp=moment + timedelta(hours=1))
               assert failed["status"] == "failed" and failed["last_successful_refresh"] == health["last_successful_refresh"]
               assert {p["key"]:p for p in json.loads(saved.read_text())["permits"]} == saved_after
               assert released_feeds == feed_items(new_public/"feeds")

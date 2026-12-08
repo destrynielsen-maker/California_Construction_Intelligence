@@ -2,7 +2,7 @@ from datetime import date, datetime, timezone
 import unittest
 from unittest.mock import patch
 
-from collect import read_newport_beach
+from collect import check_controls, read_newport_beach
 
 
 def row(number="XR2026-1429", description="NEW DUPLEX WITH ATTACHED GARAGE"):
@@ -39,3 +39,16 @@ class NewportBeachTests(unittest.TestCase):
             with self.subTest(issue=issue), patch("collect.read_arcgis", return_value=[(issue, "")]):
                 with self.assertRaisesRegex(RuntimeError, "did not reconcile"):
                     list(read_newport_beach(config, date(2026, 12, 1), date(2026, 12, 7)))
+
+    def test_active_controls_can_disappear_only_during_routine_refresh(self):
+        config = {
+            "state": "CA", "issuer": "Newport Beach", "controls_may_leave_source": True,
+            "controls": [{"id": "XR2026-1429", "date": "2026-12-07", "classification": "MULTIFAMILY"}],
+        }
+        start, end = date(2026, 11, 1), date(2026, 12, 7)
+        check_controls(config, {}, start, end, acceptance=False)
+        with self.assertRaisesRegex(RuntimeError, "did not match its issue date"):
+            check_controls(config, {}, start, end)
+        seen = {"CA:NEWPORT BEACH:XR2026-1429": {"issue_date": "2026-12-06", "classification": "MULTIFAMILY"}}
+        with self.assertRaisesRegex(RuntimeError, "did not match its issue date"):
+            check_controls(config, seen, start, end, acceptance=False)

@@ -598,7 +598,7 @@ def pull(config, start, end, civil_timezone):
     return accepted
 
 
-def check_controls(config, collected, start, end):
+def check_controls(config, collected, start, end, *, acceptance=True):
     controls = [*config.get("controls", [])]
     if config.get("control"):
         controls.append(config["control"])
@@ -606,6 +606,8 @@ def check_controls(config, collected, start, end):
         issue = date.fromisoformat(control["date"])
         if start <= issue <= end:
             key = f"{config['state']}:{config['issuer'].upper()}:{control['id'].upper()}"
+            if not acceptance and config.get("controls_may_leave_source") and key not in collected:
+                continue
             if collected.get(key, {}).get("issue_date") != control["date"]:
                 raise RuntimeError(f"Official source control {key} did not match its issue date")
             if control.get("classification") and collected[key]["classification"] != control["classification"]:
@@ -759,7 +761,7 @@ def run(config, data, public, as_of=None, acceptance=False, timestamp=None):
         error = None
         try:
             collected = pull(source, start, end, civil_timezone)
-            check_controls(source, collected, start, end)
+            check_controls(source, collected, start, end, acceptance=acceptance)
         except (OSError, KeyError, ValueError, RuntimeError, csv.Error) as failure:
             if acceptance or not history_path.is_file():
                 raise RuntimeError(f"Official collection failed for {issuer}: {failure}") from failure

@@ -526,6 +526,7 @@
       "attribution_url": "https://nbgis.newportbeachca.gov/gispub/Dashboards/BuildingPermitsDash.htm",
       "source_url": "https://nbgis.newportbeachca.gov/arcgis/rest/services/DashBuildingPermits/FeatureServer/0",
       "adapter": "newport_beach",
+      "controls_may_leave_source": true,
       "id_field": "NUMBER_KEY",
       "oid_field": "OBJECTID",
       "date_field": "DATE_B",
