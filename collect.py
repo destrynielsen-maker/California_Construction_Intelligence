@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
+from garden_grove_annual import read_garden_grove
 from irvine_public import read_irvine
 
 
@@ -456,6 +457,9 @@ def read_corona(config, start, end):
 
 def detail_url(config, link, number):
     safe_number = number.replace("'", "''")
+    if config["adapter"] == "garden_grove":
+        params = urlencode({"search": number})
+        return f"https://ggcity.org/buildingpermit/permits/search?{params}"
     if config["adapter"] in {"los_angeles", "san_francisco", "san_diego_county", "corona"}:
         params = {"$where": f"{config['id_field']} = '{safe_number}'"}
         return f"{link}?{urlencode(params)}"
@@ -537,9 +541,13 @@ def pull(config, start, end, civil_timezone):
         "san_diego_county": read_san_diego_county, "anaheim": read_anaheim,
         "corona": read_corona,
     }
-    loader = readers[config["adapter"]]
+    adapter = config["adapter"]
+    records = (
+        read_garden_grove(config, start, end, request)
+        if adapter == "garden_grove" else readers[adapter](config, start, end)
+    )
     accepted = {}
-    for raw, source in loader(config, start, end):
+    for raw, source in records:
         issued = official_date(raw[config["date_field"]], config, civil_timezone)
         if issued is None or not start <= issued <= end:
             continue

@@ -419,6 +419,55 @@
         "202509044606",
         "202511260520"
       ]
+    },
+    {
+      "state": "CA",
+      "issuer": "Garden Grove",
+      "city": "Garden Grove",
+      "county": "Orange",
+      "attribution": "City of Garden Grove Building and Safety, Annual Issued Building Permits",
+      "attribution_url": "https://ggcity.org/buildingpermit/start/browse",
+      "source_url": "https://ggcity.org/buildingpermit/annual_permits/download_viva?year={year}",
+      "adapter": "garden_grove",
+      "id_field": "PERMIT",
+      "date_field": "ISSUED",
+      "date_format": "iso",
+      "date_timezone": "America/Los_Angeles",
+      "window_days": 120,
+      "freshness_days": 30,
+      "fields": {
+        "address": "ADDRESS",
+        "description": "DESCRIPTION",
+        "permit_type": "WORK TYPE",
+        "source_status": "STATUS",
+        "contractor": "CONTRACTOR",
+        "valuation": "VALUATION"
+      },
+      "classification_field": "WORK TYPE",
+      "classification_by_value": {
+        "New Single Family Residence": "SINGLE_FAMILY",
+        "New Duplex": "MULTIFAMILY",
+        "New Multi-Family": "MULTIFAMILY"
+      },
+      "scope": "City of Garden Grove annual issued-date reports, limited to new detached single-family homes, duplex permits and individually permitted townhomes with a documented City jobsite and structural work. Companion project, address, trade, alteration and accessory records are excluded. Individual permits can cover the same development.",
+      "controls": [
+        {
+          "id": "2026-05205",
+          "date": "2026-12-03",
+          "classification": "SINGLE_FAMILY"
+        },
+        {
+          "id": "2026-04742",
+          "date": "2026-10-29",
+          "classification": "MULTIFAMILY"
+        },
+        {
+          "id": "2026-03505",
+          "date": "2026-08-19",
+          "classification": "MULTIFAMILY"
+        }
+      ],
+      "excluded_ids": ["2026-05204", "2026-05178", "2026-03504"]
     }
   ]
 }

@@ -8,7 +8,10 @@ import collect
 
 
 class SanFranciscoTests(unittest.TestCase):
-    config = collect.load_json(Path(__file__).parents[1] / "source.json", {})["additional_sources"][-1]
+    config = next(
+        source for source in collect.load_json(Path(__file__).parents[1] / "source.json", {})["additional_sources"]
+        if source["issuer"] == "San Francisco"
+    )
 
     def row(self, number, day, use, description, **overrides):
         return {
