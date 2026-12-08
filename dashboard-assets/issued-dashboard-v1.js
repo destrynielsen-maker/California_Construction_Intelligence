@@ -49,6 +49,8 @@
     if (url.origin === 'https://ggcity.org' && url.pathname === '/buildingpermit/permits/search'
         && url.searchParams.get('search') === record.permit_number) return url.href;
 
+    if (url.origin === 'https://permits.sanjoseca.gov' && url.pathname === '/public-portal/permit'
+        && /^[1-9]\d+$/.test(url.searchParams.get('folderRSN') || '')) return url.href;
     // These query links were assembled by the collectors for one exact permit.
     const arcgis = /\/(?:FeatureServer|MapServer)\/\d+\/query\/?$/i.test(url.pathname);
     const socrata = /\/resource\/[a-z0-9]{4}-[a-z0-9]{4}\.json$/i.test(url.pathname);

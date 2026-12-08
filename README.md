@@ -34,3 +34,7 @@ The [City of Irvine permit search](https://permits.cityofirvine.org/irvinepermit
 ## San Diego County
 
 The [County Planning & Development Services building permits dataset](https://data.sandiegocounty.gov/Housing-and-Infrastructure/Building-Permits/red2-qccu) covers a rolling 30-day window of verified new primary single-family dwellings permitted by the County in unincorporated areas. The collector uses the County permit ID, explicit issued date, and official work scope. Jobsite locality comes from the source, including when a County record uses a city mailing name. [County public records jurisdiction](https://www.sandiegocounty.gov/content/sdc/pds/PRA/)
+
+### San José
+
+The city’s daily [Last 30 Days Building Permits](https://data.sanjoseca.gov/dataset/last-30-days-building-permits) export covers official issue dates. The collector reconciles the CSV against the city’s published row count and verifies each accepted record in SJPermits. The feed covers detached single-family homes and new primary commercial or institutional buildings. Use the individually linked permit detail for the official date and work description.

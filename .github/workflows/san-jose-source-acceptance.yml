@@ -1,0 +1,94 @@
+name: San José source acceptance (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'san_jose_public.py'
+      - 'source.json'
+      - 'tests/test_san_jose_public.py'
+      - '.github/workflows/san-jose-source-acceptance.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  san-jose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_san_jose_public.py -v
+      - name: Verify the official city source and preservation in isolation
+        shell: python
+        run: |
+          import csv
+          from datetime import date, datetime, timezone
+          import json
+          from pathlib import Path
+          import shutil
+          from tempfile import TemporaryDirectory
+          from unittest.mock import patch
+          from xml.etree.ElementTree import parse
+
+          import collect
+
+          sources = collect.configured_sources(json.loads(Path("source.json").read_text()))
+          source = next(row for row in sources if row["adapter"] == "san_jose")
+          expected = {
+              "2026-148276-CI": "2026-11-19", "2026-138379-RS": "2026-11-16",
+              "2026-138360-RS": "2026-11-16", "2026-138369-RS": "2026-11-16",
+              "2026-138365-RS": "2026-11-16", "2026-138381-RS": "2026-11-16",
+              "2025-144991-RS": "2026-11-16",
+          }
+          start, end = date(2026, 11, 8), date(2026, 12, 7)
+          first = collect.pull(source, start, end, collect.source_timezone(source))
+          second = collect.pull(source, start, end, collect.source_timezone(source))
+          collect.check_controls(source, first, start, end)
+          assert first == second
+          assert {p["permit_number"]: p["issue_date"] for p in first.values()} == expected
+          assert all(p["source_url"].startswith("https://permits.sanjoseca.gov/public-portal/permit?folderRSN=")
+                     and p["source_status"] == "Under Inspection" for p in first.values())
+
+          def feed_items(directory):
+              return {f.name: {item.findtext("guid"): item.findtext("pubDate")
+                               for item in parse(f).findall("./channel/item")} for f in directory.glob("*.xml")}
+
+          moment = datetime(2026, 12, 8, 4, 0, tzinfo=timezone.utc)
+          with TemporaryDirectory() as temp:
+              root = Path(temp)
+              data, baseline_public, new_public = root / "data", root / "before", root / "after"
+              shutil.copytree("data", data)
+              saved = data / "permits.json"
+              old_rows = json.loads(saved.read_text())["permits"]
+              old_by_key = {p["key"]: p for p in old_rows}
+              collect.write_feeds(baseline_public, source, old_rows, source["source_url"])
+              original_feeds = feed_items(baseline_public)
+              with patch.object(collect, "pull", return_value=first):
+                  health = collect.run(source, data, new_public, as_of=end, timestamp=moment)
+              saved_after = {p["key"]: p for p in json.loads(saved.read_text())["permits"]}
+              assert old_by_key.items() <= saved_after.items()
+              assert len(saved_after) == len(old_by_key) + len(expected)
+              assert health["status"] == "successful" and health["retained_count"] == len(expected)
+              assert health["latest_official_record_date"] == "2026-11-19"
+              with (new_public/"data/permits.csv").open(newline="", encoding="utf-8") as csv_file:
+                  assert {p["key"]: p["issue_date"] for p in csv.DictReader(csv_file)} == {
+                      key: p["issue_date"] for key, p in saved_after.items()
+                  }
+              released_feeds = feed_items(new_public/"feeds")
+              assert released_feeds.keys() == original_feeds.keys()
+              for name, old in original_feeds.items():
+                  new = released_feeds[name]
+                  assert all(old[key] == new[key] for key in old.keys() & new.keys())
+                  assert new.keys() - old.keys() <= first.keys()
+              with patch.object(collect, "pull", side_effect=RuntimeError("source fault in isolated test")):
+                  failed = collect.run(source, data, new_public, as_of=end, timestamp=moment.replace(hour=5))
+              assert failed["status"] == "failed" and failed["last_successful_refresh"] == health["last_successful_refresh"]
+              assert {p["key"]:p for p in json.loads(saved.read_text())["permits"]} == saved_after
+              assert released_feeds == feed_items(new_public/"feeds")
+              print(json.dumps({"accepted":expected, "old_history":len(old_by_key), "feeds":len(released_feeds)}))

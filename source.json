@@ -468,6 +468,56 @@
         }
       ],
       "excluded_ids": ["2026-05204", "2026-05178", "2026-03504"]
+    },
+    {
+      "state": "CA",
+      "issuer": "San Jose",
+      "city": "San Jose",
+      "county": "Santa Clara",
+      "attribution": "City of San José Planning, Building and Code Enforcement, Last 30 Days Building Permits",
+      "attribution_url": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
+      "source_url": "https://data.sanjoseca.gov/dataset/2723cdec-a639-4b63-bded-175338c45473/resource/045b3678-e923-4002-b696-300955bc6d06/download/buildingpermits30.csv",
+      "resource_id": "045b3678-e923-4002-b696-300955bc6d06",
+      "adapter": "san_jose",
+      "id_field": "FOLDERNUMBER",
+      "date_field": "ISSUEDATE",
+      "date_format": "%m/%d/%Y %I:%M:%S %p",
+      "date_timezone": "America/Los_Angeles",
+      "window_days": 30,
+      "freshness_days": 14,
+      "fields": {
+        "address": "gx_location",
+        "project_name": "FOLDERNAME",
+        "description": "Verified description",
+        "permit_type": "SUBTYPEDESCRIPTION",
+        "source_status": "Verified status",
+        "contractor": "CONTRACTOR",
+        "valuation": "PERMITVALUATION",
+        "units": "DWELLINGUNITS"
+      },
+      "classification_field": "FOLDERDESC",
+      "classification_by_value": {
+        "1 & 2 Family Detached Dwellings": "SINGLE_FAMILY",
+        "Commercial/Industrial": "COMMERCIAL"
+      },
+      "scope": "City of San José daily issued-building CSV, limited to new detached single-family residences and verified primary commercial or institutional buildings. The permit detail must agree on official issue date and jobsite and identify the main lot. Accessory dwellings, additions, trade work, other building categories and permits for additional site addresses are excluded.",
+      "controls": [
+        {
+          "id": "2026-138379-RS",
+          "date": "2026-11-16",
+          "classification": "SINGLE_FAMILY"
+        },
+        {
+          "id": "2026-148276-CI",
+          "date": "2026-11-19",
+          "classification": "COMMERCIAL"
+        }
+      ],
+      "excluded_ids": [
+        "2026-148279-CI",
+        "2026-121746-RS",
+        "2026-144624-CI"
+      ]
     }
   ]
 }
