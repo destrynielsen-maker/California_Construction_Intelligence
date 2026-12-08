@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 from garden_grove_annual import read_garden_grove
 from irvine_public import read_irvine
+from san_jose_public import read_san_jose
 
 
 USER_AGENT = "Construction Intelligence public building permit collector"
@@ -542,10 +543,12 @@ def pull(config, start, end, civil_timezone):
         "corona": read_corona,
     }
     adapter = config["adapter"]
-    records = (
-        read_garden_grove(config, start, end, request)
-        if adapter == "garden_grove" else readers[adapter](config, start, end)
-    )
+    if adapter == "garden_grove":
+        records = read_garden_grove(config, start, end, request)
+    elif adapter == "san_jose":
+        records = read_san_jose(config, start, end)
+    else:
+        records = readers[adapter](config, start, end)
     accepted = {}
     for raw, source in records:
         issued = official_date(raw[config["date_field"]], config, civil_timezone)
