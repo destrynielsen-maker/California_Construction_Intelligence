@@ -171,7 +171,7 @@
       const details = document.createElement('details');
       details.className = 'source-status';
       details.open = source.status !== 'successful' || source.freshness === 'stale';
-      const state = {failed: 'Latest collection failed', successful: 'Latest collection succeeded', partial: 'Partial coverage'};
+      const state = {failed: 'Latest collection failed', successful: 'Latest collection succeeded', partial: 'Partial coverage', held: 'Collection on access hold'};
       details.append(textNode('summary', `${source.issuer} · ${state[source.status] || 'Collection status unavailable'}`));
       const list = document.createElement('dl');
       const facts = [

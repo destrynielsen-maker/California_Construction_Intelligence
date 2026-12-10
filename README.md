@@ -47,3 +47,5 @@ The city’s daily [Last 30 Days Building Permits](https://data.sanjoseca.gov/da
 ### Newport Beach
 
 The [City of Newport Beach Active Building Permits map](https://nbgis.newportbeachca.gov/gispub/Dashboards/BuildingPermitsDash.htm) provides official active building permit numbers, dates and descriptions. The collector uses the map’s exact residential new-work records and links to each City permit detail. Coverage includes new detached homes and duplexes. Previously verified records remain in history after they leave the active map.
+
+Automated collection is on access hold after three consecutive scheduled HTTP 403 responses. The dashboard and exports retain the previously verified records and the original collection timestamps. Resuming collection requires a City-approved access path.
