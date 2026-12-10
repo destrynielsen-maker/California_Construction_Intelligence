@@ -526,6 +526,7 @@
       "attribution_url": "https://nbgis.newportbeachca.gov/gispub/Dashboards/BuildingPermitsDash.htm",
       "source_url": "https://nbgis.newportbeachca.gov/arcgis/rest/services/DashBuildingPermits/FeatureServer/0",
       "adapter": "newport_beach",
+      "collection_hold": "The City endpoint returned HTTP 403 on three consecutive scheduled attempts. Resume collection through a City-approved path.",
       "controls_may_leave_source": true,
       "id_field": "NUMBER_KEY",
       "oid_field": "OBJECTID",

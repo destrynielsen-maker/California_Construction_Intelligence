@@ -680,29 +680,39 @@ def latest(rows):
 
 
 def make_health(config, previous, retained, collected, start, end, now, error):
+    hold = config.get("collection_hold")
+    unavailable = bool(hold or error)
     latest_date = latest(retained)
     days_old = (end - date.fromisoformat(latest_date)).days if latest_date else None
     stale_days = config.get("freshness_days", 45)
     freshness = "unknown" if days_old is None else "stale" if days_old > stale_days else "fresh"
-    if error:
+    if unavailable:
         freshness = "unknown" if freshness == "unknown" else "stale"
+    status = "successful"
+    limitation = config["scope"]
+    if hold:
+        status = "held"
+        limitation += f" Collection is on access hold. {hold}"
+    elif error:
+        status = "failed"
+        limitation += f" Latest collection failed. {error}"
     return {
         "state": config["state"],
         "issuer": config["issuer"],
         "record_kind": "building_permit",
         "source_name": config["attribution"],
         "source_url": config["source_url"].replace("{year}", str(end.year)),
-        "status": "failed" if error else "successful",
+        "status": status,
         "freshness": freshness,
-        "last_attempt_at": now,
-        "last_successful_refresh": previous.get("last_successful_refresh") if error else now,
+        "last_attempt_at": previous.get("last_attempt_at") if hold else now,
+        "last_successful_refresh": previous.get("last_successful_refresh") if unavailable else now,
         "latest_official_record_date": latest_date,
-        "latest_collected_record_date": previous.get("latest_collected_record_date") if error else latest(collected),
-        "coverage_start": previous.get("coverage_start") if error else start.isoformat(),
-        "coverage_end": previous.get("coverage_end") if error else end.isoformat(),
-        "collected_count": None if error else len(collected),
+        "latest_collected_record_date": previous.get("latest_collected_record_date") if unavailable else latest(collected),
+        "coverage_start": previous.get("coverage_start") if unavailable else start.isoformat(),
+        "coverage_end": previous.get("coverage_end") if unavailable else end.isoformat(),
+        "collected_count": None if unavailable else len(collected),
         "retained_count": len(retained),
-        "limitation": f"{config['scope']} Latest collection failed. {error}" if error else config["scope"],
+        "limitation": limitation,
     }
 
 
@@ -728,17 +738,16 @@ def write_feeds(folder, config, rows, source):
         write_text(folder / f"{name}.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n{body}\n')
 
 
-def publish(public, data, config, rows, health):
-    attempted = health[0]["last_attempt_at"]
+def publish(public, data, config, rows, health, generated_at):
     snapshot = {
         "schema_version": 1,
         "state": config["state"],
-        "generated_at": attempted,
+        "generated_at": generated_at,
         "permits": rows,
     }
     health_snapshot = {
         "schema_version": 1,
-        "generated_at": attempted,
+        "generated_at": generated_at,
         "sources": health,
         "source_health": health,
     }
@@ -795,15 +804,17 @@ def run(config, data, public, as_of=None, acceptance=False, timestamp=None):
         end = as_of or now.astimezone(civil_timezone).date()
         start = end - timedelta(days=source.get("window_days", 90) - 1)
         retained = {key: row for key, row in history.items() if row["issuer"] == issuer}
+        collected = {}
         error = None
-        try:
-            collected = pull(source, start, end, civil_timezone)
-            check_controls(source, collected, start, end, acceptance=acceptance)
-        except (OSError, KeyError, ValueError, RuntimeError, csv.Error) as failure:
-            if acceptance or not history_path.is_file():
-                raise RuntimeError(f"Official collection failed for {issuer}: {failure}") from failure
-            collected = {}
-            error = str(failure)
+        if not source.get("collection_hold"):
+            try:
+                collected = pull(source, start, end, civil_timezone)
+                check_controls(source, collected, start, end, acceptance=acceptance)
+            except (OSError, KeyError, ValueError, RuntimeError, csv.Error) as failure:
+                if acceptance or not history_path.is_file():
+                    raise RuntimeError(f"Official collection failed for {issuer}: {failure}") from failure
+                collected = {}
+                error = str(failure)
         issuer_history = merge_history(retained, collected, attempted)
         history.update(issuer_history)
         source_health.append(make_health(
@@ -811,7 +822,7 @@ def run(config, data, public, as_of=None, acceptance=False, timestamp=None):
             start, end, attempted, error,
         ))
     rows = sorted(history.values(), key=lambda item: (item["issue_date"], item["key"]), reverse=True)
-    publish(public, data, config, rows, source_health)
+    publish(public, data, config, rows, source_health, attempted)
     if len(source_health) == 1:
         return source_health[0]
     return {"state": config["state"], "sources": source_health}
