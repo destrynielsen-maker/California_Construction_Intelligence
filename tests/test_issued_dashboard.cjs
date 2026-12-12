@@ -132,3 +132,11 @@ test('stored report, dataset, and manual-search links retain their original evid
   }
   assert.equal(new Set(snapshot.map(record => record.key)).size, snapshot.length);
 });
+
+test('direct legacy hashes open only the requested disclosure', async () => {
+  const b = await dashboard([permit(1)], '#subscriptions');
+  assert.equal(b.get('subscriptions').open, true);
+  assert.equal(b.get('coverage').open, undefined);
+  assert.equal(b.get('collector-health').open, undefined);
+  assert.equal(b.get('downloads').open, undefined);
+});
