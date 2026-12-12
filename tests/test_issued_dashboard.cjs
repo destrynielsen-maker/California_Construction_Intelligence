@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = process.env.PERMIT_REPO_ROOT || path.resolve(__dirname, '..');
 
-async function dashboard(records) {
+async function dashboard(records, hash = '') {
   class Node {
     constructor(tag = 'div') { this.tagName = tag.toUpperCase(); this.children = []; this.events = {}; this.dataset = {}; this.value = ''; this.style = {}; }
     set textContent(value) { this.text = String(value); this.children = []; }
@@ -19,7 +19,7 @@ async function dashboard(records) {
   const get = id => { if (!nodes.has(id)) nodes.set(id, new Node()); return nodes.get(id); };
   get('sort').value = 'newest';
   const geographic = {city: '', enabled: false, records: [], clear() { this.city = ''; }, setRecords(value) { this.records = value; }, matches(record) { return !this.city || record.city === this.city; }};
-  const window = {};
+  const window = {location: {hash}, addEventListener() {}};
   let details, exported;
   const context = vm.createContext({window, document: {getElementById: get, createElement: tag => new Node(tag)}, URL, Intl, Blob,
     PermitGeography: {mount: () => { geographic.enabled = true; return geographic; }},

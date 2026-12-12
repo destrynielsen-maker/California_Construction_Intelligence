@@ -308,6 +308,14 @@
       matched.map(record => csvFields.map(field => csvValue(record[field]))));
   });
 
+  function openLinkedDisclosure() {
+    const section = window.location.hash.slice(1);
+    if (['coverage', 'collector-health', 'downloads', 'subscriptions'].includes(section)) element(section).open = true;
+  }
+
+  window.addEventListener('hashchange', openLinkedDisclosure);
+  openLinkedDisclosure();
+
   const permitRequest = fetchJson('data/permits.json');
   const healthRequest = fetchJson('data/sources.json');
   Promise.allSettled([permitRequest, healthRequest]).then(([dataResult, statusResult]) => {
