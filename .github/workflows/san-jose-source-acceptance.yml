@@ -59,8 +59,22 @@ jobs:
           collect.check_controls(source, first, start, end)
           assert first == second
           assert expected.items() <= {p["permit_number"]: p["issue_date"] for p in first.values()}.items()
-          assert all(p["source_url"].startswith("https://permits.sanjoseca.gov/public-portal/permit?folderRSN=")
-                     and p["classification"] == "SINGLE_FAMILY" and p["units"] == 1 for p in first.values())
+          case_links = {"2026-148276-CI": "2216797", "2026-148279-CI": "2216800"}
+          detail = "https://permits.sanjoseca.gov/public-portal/permit?folderRSN="
+          for permit in first.values():
+              number = permit["permit_number"]
+              assert permit["source_url"].startswith(detail)
+              if number.endswith("-RS"):
+                  assert permit["classification"] == "SINGLE_FAMILY" and permit["units"] == 1
+                  assert permit["permit_type"] == "Single-Family"
+              else:
+                  assert number.endswith("-CI") and permit["permit_type"] == "Church"
+                  assert permit["classification"] == "COMMERCIAL" and permit["units"] == 0
+          if start <= date(2026, 11, 19) <= end:
+              for number, folder in case_links.items():
+                  permit = first[f"CA:SAN JOSE:{number}"]
+                  assert permit["issue_date"] == "2026-11-19" and permit["source_url"] == detail + folder
+                  assert permit["contractor"].startswith("CUSTOM HOME INVESTMENT INC.")
 
           def feed_items(directory):
               return {f.name: {item.findtext("guid"): item.findtext("pubDate")

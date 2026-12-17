@@ -40,6 +40,37 @@ class SanJosePublicTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "unique permit and folder IDs"):
             read_rows(export(sample(), sample()), 2)
 
+    def test_institutional_requires_issued_full_buildings(self):
+        def building(index, **kwargs):
+            values = dict(
+                FOLDERNUMBER=f"2026-{148276 + index:06d}-CI", FOLDERRSN=str(2216797 + index),
+                FOLDERDESC="Commercial/Industrial", SUBTYPEDESCRIPTION="Church",
+                DWELLINGUNITS="0", SQUAREFOOTAGE="3938", FOLDERNAME="(BEPM 100%) MEDITATION CENTER ",
+                PERMITAPPROVALS="B-4. Complete, E-4. Complete, P-4. Complete, M-4. Complete",
+                ISSUEDATE="11/19/2026 12:00:00 AM",
+            )
+            return sample(**{**values, **kwargs})
+
+        records = export(
+            building(0), building(1, PERMITAPPROVALS="B-4. Complete"),
+            building(2, FOLDERNAME="(BEPM 100%) NEW CHURCH FOUNDATION ONLY"),
+            building(3, FOLDERNAME="(BEPM 100%) MASTER ZEN HOUSE", SQUAREFOOTAGE="959"),
+            building(4, DWELLINGUNITS="1"), building(5, SUBTYPEDESCRIPTION="Warehouse"),
+            building(6, WORKDESCRIPTION="Alteration"), building(7, SQUAREFOOTAGE="0"),
+            building(8, ISSUEDATE="10/19/2026 12:00:00 AM"), building(9, gx_location=""),
+        )
+        responses = [b'{"success":true,"result":{"total":10}}', records]
+        with patch("san_jose_public.download_public", side_effect=responses * 2):
+            def pull():
+                return list(read_san_jose(
+                    {"resource_id": "official", "source_url": "https://data.sanjoseca.gov/report.csv"},
+                    date(2026, 11, 1), date(2026, 11, 30),
+                ))
+            first = pull()
+            self.assertEqual(first, pull())
+            self.assertEqual([(r["FOLDERNUMBER"], url.split("=")[-1]) for r, url in first],
+                             [("2026-148276-CI", "2216797"), ("2026-148279-CI", "2216800")])
+
     def test_only_verified_single_family_category_is_published(self):
         data = export(
             sample(),

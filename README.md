@@ -41,7 +41,7 @@ The [County Planning & Development Services building permits dataset](https://da
 
 ### San José
 
-The city’s daily [Last 30 Days Building Permits](https://data.sanjoseca.gov/dataset/last-30-days-building-permits) export covers official issue dates. The collector reconciles the CSV against the city’s published row count and uses the official work, use and unit fields to identify new detached single-family homes. Each result links to individual SJPermits evidence for the official date, work description and current status.
+The city’s daily [Last 30 Days Building Permits](https://data.sanjoseca.gov/dataset/last-30-days-building-permits) export covers official issue dates. The collector reconciles the CSV against the city’s published row count and uses the official work, use and unit fields to identify new detached single-family homes. The commercial feed also includes selected new institutional buildings identified by the City as Church. These require a complete building, electrical, plumbing and mechanical approval set, positive floor space, zero dwelling units and an explicit building description. The [meditation center](https://permits.sanjoseca.gov/public-portal/permit?folderRSN=2216797) and [Master Zen House](https://permits.sanjoseca.gov/public-portal/permit?folderRSN=2216800) share project CP20-027 and retain distinct permits. Each result links to individual SJPermits evidence for the official date, work description and current status.
 
 
 ### Newport Beach

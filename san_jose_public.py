@@ -1,4 +1,4 @@
-"""Collect issued detached homes from San José's public issue-date export."""
+"""Collect issued detached homes and reviewed institutional buildings from San José's public issue-date export."""
 
 import csv
 from datetime import datetime
@@ -68,6 +68,21 @@ def read_rows(payload, total):
     return rows
 
 
+def church_building(row):
+    # San José groups these nonresidential projects under CI. Require the
+    # complete discipline approvals and a primary building, never a trade.
+    return (
+        row["FOLDERNUMBER"].endswith("-CI")
+        and row["FOLDERDESC"] == "Commercial/Industrial"
+        and row["SUBTYPEDESCRIPTION"] == "Church"
+        and row["DWELLINGUNITS"] == "0"
+        and re.fullmatch(r"[1-9]\d*", row["SQUAREFOOTAGE"]) is not None
+        and row["PERMITAPPROVALS"] == "B-4. Complete, E-4. Complete, P-4. Complete, M-4. Complete"
+        and re.fullmatch(r"\(BEPM 100%\) (?:MEDITATION CENTER|MASTER ZEN HOUSE|NEW CHURCH|NEW SANCTUARY)",
+                         " ".join(row["FOLDERNAME"].upper().split())) is not None
+    )
+
+
 def read_san_jose(config, start, end):
     params = urlencode({"resource_id": config["resource_id"], "limit": 0})
     catalog = json.loads(download_public(f"{CATALOG}?{params}"))
@@ -80,13 +95,15 @@ def read_san_jose(config, start, end):
         if (
             not start <= issued <= end
             or row["WORKDESCRIPTION"] != "New Construction"
-            or row["FOLDERDESC"] != DETACHED
-            or row["SUBTYPEDESCRIPTION"] != "Single-Family"
-            or row["DWELLINGUNITS"] != "1"
-            or not row["FOLDERNUMBER"].endswith("-RS")
             or EXCLUDED.search(row["FOLDERNAME"])
             or not SITE_ADDRESS.fullmatch(row["gx_location"].strip())
         ):
+            continue
+        detached = (
+            row["FOLDERDESC"] == DETACHED and row["SUBTYPEDESCRIPTION"] == "Single-Family"
+            and row["DWELLINGUNITS"] == "1" and row["FOLDERNUMBER"].endswith("-RS")
+        )
+        if not detached and not church_building(row):
             continue
         evidence_url = DETAIL_PAGE + "?" + urlencode({"folderRSN": row["FOLDERRSN"]})
         yield row, evidence_url
