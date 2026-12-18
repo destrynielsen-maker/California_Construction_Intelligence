@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "state": "CA",
-  "generated_at": "2026-12-18T14:40:26+00:00",
+  "generated_at": "2026-12-18T22:40:18+00:00",
   "permits": [
     {
       "key": "CA:SAN DIEGO COUNTY:PDS2026-RESPRI-000062",
@@ -29,7 +29,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2026-RESPRI-000062%27",
       "first_observed_at": "2026-12-18T14:40:26+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -58,7 +58,7 @@
       "source_name": "City of San José Planning, Building and Code Enforcement, Last 30 Days Building Permits",
       "source_url": "https://permits.sanjoseca.gov/public-portal/permit?folderRSN=2215514",
       "first_observed_at": "2026-12-18T14:40:26+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -87,7 +87,7 @@
       "source_name": "City of San José Planning, Building and Code Enforcement, Last 30 Days Building Permits",
       "source_url": "https://permits.sanjoseca.gov/public-portal/permit?folderRSN=2215493",
       "first_observed_at": "2026-12-18T14:40:26+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -116,7 +116,7 @@
       "source_name": "City of San José Planning, Building and Code Enforcement, Last 30 Days Building Permits",
       "source_url": "https://permits.sanjoseca.gov/public-portal/permit?folderRSN=2215396",
       "first_observed_at": "2026-12-18T14:40:26+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -145,7 +145,7 @@
       "source_name": "City of San José Planning, Building and Code Enforcement, Last 30 Days Building Permits",
       "source_url": "https://permits.sanjoseca.gov/public-portal/permit?folderRSN=2205509",
       "first_observed_at": "2026-12-18T14:40:26+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -174,7 +174,7 @@
       "source_name": "Los Angeles County Public Works, EPIC-LA Permit Finder",
       "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27UNC-BLDR260713006849%27&outFields=CASENUMBER%2CDESCRIPTION%2CISSUANCE_DATE%2CMAIN_ADDRESS%2CNEW_DWELLING_UNITS%2COBJECTID%2CPERMIT_VALUATION%2CPROJECTNAME%2CSTATUS%2CWORKCLASS_NAME&returnGeometry=false",
       "first_observed_at": "2026-12-18T14:40:26+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -203,7 +203,7 @@
       "source_name": "City of San José Planning, Building and Code Enforcement, Last 30 Days Building Permits",
       "source_url": "https://permits.sanjoseca.gov/public-portal/permit?folderRSN=2219510",
       "first_observed_at": "2026-12-17T14:39:57+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -232,7 +232,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-15T14:43:48+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -261,7 +261,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-04748%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -290,7 +290,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-04583%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -319,7 +319,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-02838%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -348,7 +348,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-03105%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -377,7 +377,7 @@
       "source_name": "Los Angeles County Public Works, EPIC-LA Permit Finder",
       "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27UNC-BLDR260904008797%27&outFields=CASENUMBER%2CDESCRIPTION%2CISSUANCE_DATE%2CMAIN_ADDRESS%2CNEW_DWELLING_UNITS%2COBJECTID%2CPERMIT_VALUATION%2CPROJECTNAME%2CSTATUS%2CWORKCLASS_NAME&returnGeometry=false",
       "first_observed_at": "2026-12-15T14:43:48+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -406,7 +406,7 @@
       "source_name": "City of San José Planning, Building and Code Enforcement, Last 30 Days Building Permits",
       "source_url": "https://permits.sanjoseca.gov/public-portal/permit?folderRSN=2181981",
       "first_observed_at": "2026-12-12T14:40:27+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -435,7 +435,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-03411%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -464,7 +464,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-03002%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -493,7 +493,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-03949%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -522,7 +522,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-02519%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -551,7 +551,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-00694%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -580,7 +580,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2724010-10000-01678%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -609,7 +609,7 @@
       "source_name": "Los Angeles County Public Works, EPIC-LA Permit Finder",
       "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27UNC-BLDR251014013044%27&outFields=CASENUMBER%2CDESCRIPTION%2CISSUANCE_DATE%2CMAIN_ADDRESS%2CNEW_DWELLING_UNITS%2COBJECTID%2CPERMIT_VALUATION%2CPROJECTNAME%2CSTATUS%2CWORKCLASS_NAME&returnGeometry=false",
       "first_observed_at": "2026-12-14T14:44:23+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -638,7 +638,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-05398%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -667,7 +667,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-04759%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -696,7 +696,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-02887%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -725,7 +725,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-04489%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -754,7 +754,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-03605%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -783,7 +783,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-00769%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -812,7 +812,7 @@
       "source_name": "Los Angeles County Public Works, EPIC-LA Permit Finder",
       "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27UNC-BLDR251120014820%27&outFields=CASENUMBER%2CDESCRIPTION%2CISSUANCE_DATE%2CMAIN_ADDRESS%2CNEW_DWELLING_UNITS%2COBJECTID%2CPERMIT_VALUATION%2CPROJECTNAME%2CSTATUS%2CWORKCLASS_NAME&returnGeometry=false",
       "first_observed_at": "2026-12-11T14:43:25+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -841,7 +841,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-09T14:43:22+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": [
         {
           "observed_at": "2026-12-18T14:40:26+00:00",
@@ -880,7 +880,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726014-30000-03056%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -909,7 +909,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-00161%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -938,7 +938,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-04480%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -967,7 +967,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-02582%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -996,7 +996,7 @@
       "source_name": "City of San José Planning, Building and Code Enforcement, Last 30 Days Building Permits",
       "source_url": "https://permits.sanjoseca.gov/public-portal/permit?folderRSN=2161725",
       "first_observed_at": "2026-12-09T14:43:22+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1025,7 +1025,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2026-RESPRI-000177%27",
       "first_observed_at": "2026-12-08T07:13:12+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1054,7 +1054,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2026-RESPRI-000038%27",
       "first_observed_at": "2026-12-08T07:13:12+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1083,7 +1083,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2025-RESPRI-000256%27",
       "first_observed_at": "2026-12-08T07:13:12+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1141,7 +1141,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-00173%27",
       "first_observed_at": "2026-12-14T22:41:41+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1170,7 +1170,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-02909%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1199,7 +1199,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-04386%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1228,7 +1228,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-04222%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1257,7 +1257,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-04221%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1286,7 +1286,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-04220%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1315,7 +1315,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-04219%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1344,7 +1344,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-04218%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1373,7 +1373,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-04217%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1402,7 +1402,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-00223%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1431,7 +1431,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2725010-10000-05383%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1460,7 +1460,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2724010-10000-02204%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1489,7 +1489,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2724010-10000-01749%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1518,7 +1518,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2025-RESPRI-000337%27",
       "first_observed_at": "2026-12-06T00:42:39+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1547,7 +1547,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-03906%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1576,7 +1576,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2725010-10000-06577%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1605,7 +1605,7 @@
       "source_name": "City of Garden Grove Building and Safety, Annual Issued Building Permits",
       "source_url": "https://ggcity.org/buildingpermit/permits/search?search=2026-05205",
       "first_observed_at": "2026-12-08T06:41:02+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1634,7 +1634,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": [
         {
           "observed_at": "2026-12-16T14:40:28+00:00",
@@ -1673,7 +1673,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2025-RESPRI-000164%27",
       "first_observed_at": "2026-12-06T00:42:39+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1702,7 +1702,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2025-RESPRI-000054%27",
       "first_observed_at": "2026-12-06T00:42:39+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1760,7 +1760,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-04395%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1789,7 +1789,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2723010-10000-03027%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1818,7 +1818,7 @@
       "source_name": "City of Anaheim Building Division, Building Permit Report",
       "source_url": "https://gis.anaheim.net/server/rest/services/GIS/Accela_BuildingPermits/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27BLD2025-04193%27&outFields=ADDRESS%2CCASENUMBER%2CCASESTATUS%2CCENSUSCODE%2CCONTRACTORSNAME%2CDESCRIPTION%2CJOBVALUATION%2COBJECTID%2CPERMITISSUED%2CTYPEOFWORK&returnGeometry=false",
       "first_observed_at": "2026-12-06T20:32:11+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1847,7 +1847,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2023-RESPRI-000146%27",
       "first_observed_at": "2026-12-06T00:42:39+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1876,7 +1876,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-04617%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1905,7 +1905,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-04441%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1934,7 +1934,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-03200%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1963,7 +1963,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-02012%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -1992,7 +1992,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-00869%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2021,7 +2021,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2725010-10000-05976%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2050,7 +2050,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2724010-10000-00735%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2079,7 +2079,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2723010-10000-04793%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2108,7 +2108,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2723010-10000-02341%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2137,7 +2137,7 @@
       "source_name": "Los Angeles County Public Works, EPIC-LA Permit Finder",
       "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27UNC-BLDR261201011914%27&outFields=CASENUMBER%2CDESCRIPTION%2CISSUANCE_DATE%2CMAIN_ADDRESS%2CNEW_DWELLING_UNITS%2COBJECTID%2CPERMIT_VALUATION%2CPROJECTNAME%2CSTATUS%2CWORKCLASS_NAME&returnGeometry=false",
       "first_observed_at": "2026-12-06T20:00:59+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2166,7 +2166,7 @@
       "source_name": "Los Angeles County Public Works, EPIC-LA Permit Finder",
       "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27UNC-BLDR250630007772%27&outFields=CASENUMBER%2CDESCRIPTION%2CISSUANCE_DATE%2CMAIN_ADDRESS%2CNEW_DWELLING_UNITS%2COBJECTID%2CPERMIT_VALUATION%2CPROJECTNAME%2CSTATUS%2CWORKCLASS_NAME&returnGeometry=false",
       "first_observed_at": "2026-12-06T20:00:59+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2195,7 +2195,7 @@
       "source_name": "San Francisco Department of Building Inspection, Building Permits",
       "source_url": "https://data.sf.gov/resource/i98e-djp9.json?%24where=permit_number+%3D+%27202511240261%27",
       "first_observed_at": "2026-12-05T23:38:22+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2224,7 +2224,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2024-RESPRI-000227%27",
       "first_observed_at": "2026-12-06T00:42:39+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2253,7 +2253,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-03352%27",
       "first_observed_at": "2026-12-07T22:40:04+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2282,7 +2282,7 @@
       "source_name": "Los Angeles County Public Works, EPIC-LA Permit Finder",
       "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27UNC-BLDR251119014754%27&outFields=CASENUMBER%2CDESCRIPTION%2CISSUANCE_DATE%2CMAIN_ADDRESS%2CNEW_DWELLING_UNITS%2COBJECTID%2CPERMIT_VALUATION%2CPROJECTNAME%2CSTATUS%2CWORKCLASS_NAME&returnGeometry=false",
       "first_observed_at": "2026-12-06T20:00:59+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2311,7 +2311,7 @@
       "source_name": "City of Irvine Community Development, Permits and Inspections",
       "source_url": "https://permits.cityofirvine.org/irvinepermits/Default.asp?Build=PM.pmPermit.SearchForm&utask=normalview",
       "first_observed_at": "2026-12-06T00:03:36+00:00",
-      "last_observed_at": "2026-12-17T22:40:00+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2398,7 +2398,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2725010-20000-03636%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2427,7 +2427,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2724010-10000-04858%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2456,7 +2456,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2624339%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2485,7 +2485,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2624337%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2514,7 +2514,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2624332%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2543,7 +2543,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2624331%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2572,7 +2572,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2624290%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2601,7 +2601,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2624289%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2630,7 +2630,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2624288%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2659,7 +2659,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2624287%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2688,7 +2688,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623974%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2717,7 +2717,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623973%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2746,7 +2746,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623967%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2833,7 +2833,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-04813%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2862,7 +2862,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-01118%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2891,7 +2891,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-01588%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2920,7 +2920,7 @@
       "source_name": "City of Garden Grove Building and Safety, Annual Issued Building Permits",
       "source_url": "https://ggcity.org/buildingpermit/permits/search?search=2026-05117",
       "first_observed_at": "2026-12-08T06:41:02+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2949,7 +2949,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2026-RESPRI-000011%27",
       "first_observed_at": "2026-12-06T00:42:39+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -2978,7 +2978,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2025-RESPRI-000282%27",
       "first_observed_at": "2026-12-06T00:42:39+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3007,7 +3007,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2024-RESPRI-000332%27",
       "first_observed_at": "2026-12-06T00:42:39+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3036,7 +3036,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2624798%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3065,7 +3065,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2624715%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3094,7 +3094,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2624710%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3123,7 +3123,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2624679%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3152,7 +3152,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623970%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3181,7 +3181,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623969%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3210,7 +3210,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-05054%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3239,7 +3239,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-05053%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3268,7 +3268,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-04911%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3297,7 +3297,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-02509%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3326,7 +3326,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2725010-10000-06579%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3355,7 +3355,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2725010-10000-03765%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3384,7 +3384,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2026-RESPRI-000134%27",
       "first_observed_at": "2026-12-06T00:42:39+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3413,7 +3413,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-03875%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3442,7 +3442,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-03405%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3471,7 +3471,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-03342%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3500,7 +3500,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-01125%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3529,7 +3529,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-04084%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3558,7 +3558,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-02850%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3587,7 +3587,7 @@
       "source_name": "Los Angeles County Public Works, EPIC-LA Permit Finder",
       "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27UNC-BLDR260106000109%27&outFields=CASENUMBER%2CDESCRIPTION%2CISSUANCE_DATE%2CMAIN_ADDRESS%2CNEW_DWELLING_UNITS%2COBJECTID%2CPERMIT_VALUATION%2CPROJECTNAME%2CSTATUS%2CWORKCLASS_NAME&returnGeometry=false",
       "first_observed_at": "2026-12-06T20:00:59+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3616,7 +3616,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-04072%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3645,7 +3645,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-04247%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3674,7 +3674,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2026-RESPRI-000086%27",
       "first_observed_at": "2026-12-06T00:42:39+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3703,7 +3703,7 @@
       "source_name": "County of San Diego Planning & Development Services, Building Permits",
       "source_url": "https://data.sandiegocounty.gov/resource/red2-qccu.json?%24where=record_id+%3D+%27PDS2025-RESPRI-000222%27",
       "first_observed_at": "2026-12-06T00:42:39+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3761,7 +3761,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-04070%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3790,7 +3790,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-02308%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3819,7 +3819,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-04326%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3848,7 +3848,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-04210%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3877,7 +3877,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-03057%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3906,7 +3906,7 @@
       "source_name": "Los Angeles County Public Works, EPIC-LA Permit Finder",
       "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27UNC-BLDR251119014785%27&outFields=CASENUMBER%2CDESCRIPTION%2CISSUANCE_DATE%2CMAIN_ADDRESS%2CNEW_DWELLING_UNITS%2COBJECTID%2CPERMIT_VALUATION%2CPROJECTNAME%2CSTATUS%2CWORKCLASS_NAME&returnGeometry=false",
       "first_observed_at": "2026-12-06T20:00:59+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3935,7 +3935,7 @@
       "source_name": "Los Angeles County Public Works, EPIC-LA Permit Finder",
       "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27UNC-BLDR251119014784%27&outFields=CASENUMBER%2CDESCRIPTION%2CISSUANCE_DATE%2CMAIN_ADDRESS%2CNEW_DWELLING_UNITS%2COBJECTID%2CPERMIT_VALUATION%2CPROJECTNAME%2CSTATUS%2CWORKCLASS_NAME&returnGeometry=false",
       "first_observed_at": "2026-12-06T20:00:59+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3964,7 +3964,7 @@
       "source_name": "Los Angeles County Public Works, EPIC-LA Permit Finder",
       "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27UNC-BLDR251119014783%27&outFields=CASENUMBER%2CDESCRIPTION%2CISSUANCE_DATE%2CMAIN_ADDRESS%2CNEW_DWELLING_UNITS%2COBJECTID%2CPERMIT_VALUATION%2CPROJECTNAME%2CSTATUS%2CWORKCLASS_NAME&returnGeometry=false",
       "first_observed_at": "2026-12-06T20:00:59+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -3993,7 +3993,7 @@
       "source_name": "Los Angeles County Public Works, EPIC-LA Permit Finder",
       "source_url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27UNC-BLDR251119014779%27&outFields=CASENUMBER%2CDESCRIPTION%2CISSUANCE_DATE%2CMAIN_ADDRESS%2CNEW_DWELLING_UNITS%2COBJECTID%2CPERMIT_VALUATION%2CPROJECTNAME%2CSTATUS%2CWORKCLASS_NAME&returnGeometry=false",
       "first_observed_at": "2026-12-06T20:00:59+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4022,7 +4022,7 @@
       "source_name": "City of San José Planning, Building and Code Enforcement, Last 30 Days Building Permits",
       "source_url": "https://permits.sanjoseca.gov/public-portal/permit?folderRSN=2216800",
       "first_observed_at": "2026-12-17T07:52:31+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4051,7 +4051,7 @@
       "source_name": "City of San José Planning, Building and Code Enforcement, Last 30 Days Building Permits",
       "source_url": "https://permits.sanjoseca.gov/public-portal/permit?folderRSN=2216797",
       "first_observed_at": "2026-12-17T07:52:31+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4109,7 +4109,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-04071%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4138,7 +4138,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-30000-02512%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4167,7 +4167,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-20000-00433%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4196,7 +4196,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2726010-10000-00297%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4225,7 +4225,7 @@
       "source_name": "City of Los Angeles Department of Building and Safety, Building Permits Issued from 2020 to Present",
       "source_url": "https://data.lacity.org/resource/pi9x-tg5x.json?%24where=permit_nbr+%3D+%2725010-10000-05974%27",
       "first_observed_at": "2026-12-05T22:42:19+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4254,7 +4254,7 @@
       "source_name": "City of Irvine Community Development, Permits and Inspections",
       "source_url": "https://permits.cityofirvine.org/irvinepermits/Default.asp?Build=PM.pmPermit.SearchForm&utask=normalview",
       "first_observed_at": "2026-12-06T00:03:36+00:00",
-      "last_observed_at": "2026-12-17T22:40:00+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4283,7 +4283,7 @@
       "source_name": "City of Irvine Community Development, Permits and Inspections",
       "source_url": "https://permits.cityofirvine.org/irvinepermits/Default.asp?Build=PM.pmPermit.SearchForm&utask=normalview",
       "first_observed_at": "2026-12-06T00:03:36+00:00",
-      "last_observed_at": "2026-12-17T22:40:00+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4312,7 +4312,7 @@
       "source_name": "City of Irvine Community Development, Permits and Inspections",
       "source_url": "https://permits.cityofirvine.org/irvinepermits/Default.asp?Build=PM.pmPermit.SearchForm&utask=normalview",
       "first_observed_at": "2026-12-06T00:03:36+00:00",
-      "last_observed_at": "2026-12-17T22:40:00+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4341,7 +4341,7 @@
       "source_name": "City of Irvine Community Development, Permits and Inspections",
       "source_url": "https://permits.cityofirvine.org/irvinepermits/Default.asp?Build=PM.pmPermit.SearchForm&utask=normalview",
       "first_observed_at": "2026-12-06T00:03:36+00:00",
-      "last_observed_at": "2026-12-17T22:40:00+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4370,7 +4370,7 @@
       "source_name": "City of Irvine Community Development, Permits and Inspections",
       "source_url": "https://permits.cityofirvine.org/irvinepermits/Default.asp?Build=PM.pmPermit.SearchForm&utask=normalview",
       "first_observed_at": "2026-12-06T00:03:36+00:00",
-      "last_observed_at": "2026-12-17T22:40:00+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4718,7 +4718,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623277%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4747,7 +4747,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623120%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4776,7 +4776,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623115%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -4805,7 +4805,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623106%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -5414,7 +5414,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -5472,7 +5472,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2621966%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -5791,7 +5791,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2620589%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -5820,7 +5820,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2620588%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -5849,7 +5849,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2619175%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -5965,7 +5965,7 @@
       "source_name": "City of Anaheim Building Division, Building Permit Report",
       "source_url": "https://gis.anaheim.net/server/rest/services/GIS/Accela_BuildingPermits/FeatureServer/0/query?f=pjson&where=CASENUMBER+%3D+%27BLD2026-01671%27&outFields=ADDRESS%2CCASENUMBER%2CCASESTATUS%2CCENSUSCODE%2CCONTRACTORSNAME%2CDESCRIPTION%2CJOBVALUATION%2COBJECTID%2CPERMITISSUED%2CTYPEOFWORK&returnGeometry=false",
       "first_observed_at": "2026-12-06T20:32:11+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -5994,7 +5994,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6023,7 +6023,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2621654%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6052,7 +6052,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2620593%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6081,7 +6081,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2620592%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6110,7 +6110,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2620591%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6139,7 +6139,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2620590%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6168,7 +6168,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2620587%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6197,7 +6197,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2619172%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6226,7 +6226,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2619167%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6255,7 +6255,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2619165%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6690,7 +6690,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623449%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6719,7 +6719,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623445%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6748,7 +6748,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623442%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6777,7 +6777,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623441%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6806,7 +6806,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623437%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6835,7 +6835,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623432%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6864,7 +6864,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623428%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -6893,7 +6893,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2623427%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -7299,7 +7299,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -7328,7 +7328,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -7386,7 +7386,7 @@
       "source_name": "City of Sacramento Building Division, Issued Building Permits Current Year",
       "source_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query?f=pjson&where=Application+%3D+%27RES-2612602%27&outFields=Address%2CApplication%2CContractor%2CCurrent_Status%2CHouse_Count%2COBJECTID%2CProject_Name%2CStatus_Date%2CSub_Type%2CValuation%2CWork_Desc%2CRpt_Status&returnGeometry=false",
       "first_observed_at": "2026-12-08T17:09:05+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -7531,7 +7531,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -7879,7 +7879,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -7966,7 +7966,7 @@
       "source_name": "City of Garden Grove Building and Safety, Annual Issued Building Permits",
       "source_url": "https://ggcity.org/buildingpermit/permits/search?search=2026-04743",
       "first_observed_at": "2026-12-08T06:41:02+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -7995,7 +7995,7 @@
       "source_name": "City of Garden Grove Building and Safety, Annual Issued Building Permits",
       "source_url": "https://ggcity.org/buildingpermit/permits/search?search=2026-04742",
       "first_observed_at": "2026-12-08T06:41:02+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -8024,7 +8024,7 @@
       "source_name": "City of Corona, CorStat Building Permits",
       "source_url": "https://corstat.coronaca.gov/resource/2agx-camz.json?%24where=permit_no+%3D+%27B26-03115%27",
       "first_observed_at": "2026-12-07T03:40:07+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -8053,7 +8053,7 @@
       "source_name": "City of Corona, CorStat Building Permits",
       "source_url": "https://corstat.coronaca.gov/resource/2agx-camz.json?%24where=permit_no+%3D+%27B26-03114%27",
       "first_observed_at": "2026-12-07T03:40:07+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -8082,7 +8082,7 @@
       "source_name": "City of Corona, CorStat Building Permits",
       "source_url": "https://corstat.coronaca.gov/resource/2agx-camz.json?%24where=permit_no+%3D+%27B26-03113%27",
       "first_observed_at": "2026-12-07T03:40:07+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -8111,7 +8111,7 @@
       "source_name": "City of Corona, CorStat Building Permits",
       "source_url": "https://corstat.coronaca.gov/resource/2agx-camz.json?%24where=permit_no+%3D+%27B26-03112%27",
       "first_observed_at": "2026-12-07T03:40:07+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -8140,7 +8140,7 @@
       "source_name": "City of Corona, CorStat Building Permits",
       "source_url": "https://corstat.coronaca.gov/resource/2agx-camz.json?%24where=permit_no+%3D+%27B26-03110%27",
       "first_observed_at": "2026-12-07T03:40:07+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -8749,7 +8749,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -8778,7 +8778,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": [
         {
           "observed_at": "2026-12-07T14:39:51+00:00",
@@ -8817,7 +8817,7 @@
       "source_name": "City of Garden Grove Building and Safety, Annual Issued Building Permits",
       "source_url": "https://ggcity.org/buildingpermit/permits/search?search=2026-04339",
       "first_observed_at": "2026-12-08T06:41:02+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -8846,7 +8846,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -8875,7 +8875,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -8904,7 +8904,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -8933,7 +8933,7 @@
       "source_name": "City of San Diego Development Services, Approvals for development projects",
       "source_url": "https://seshat.datasd.org/development_permits/approvals_issued_2026_datasd.csv",
       "first_observed_at": "2026-12-05T21:30:40+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
@@ -8962,7 +8962,7 @@
       "source_name": "City of Garden Grove Building and Safety, Annual Issued Building Permits",
       "source_url": "https://ggcity.org/buildingpermit/permits/search?search=2026-03958",
       "first_observed_at": "2026-12-08T06:41:02+00:00",
-      "last_observed_at": "2026-12-18T14:40:26+00:00",
+      "last_observed_at": "2026-12-18T22:40:18+00:00",
       "revisions": []
     },
     {
